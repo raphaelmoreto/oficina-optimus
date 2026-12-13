@@ -1,0 +1,443 @@
+CREATE DATABASE OficinaOptimus;
+
+USE OficinaOptimus;
+
+CREATE TABLE Clientes (
+	id INT PRIMARY KEY IDENTITY(1,1),
+	nome VARCHAR(100) NOT NULL,
+	cnpj_cpf VARCHAR(30) UNIQUE NOT NULL,
+	email VARCHAR(100) UNIQUE NOT NULL,
+	telefone VARCHAR(15) NOT NULL
+);
+
+INSERT INTO Clientes (nome, cnpj_cpf, email, telefone)
+			  VALUES ('João Pedro da Silva', '12345678901', 'joao.silva@email.com', '(11)98765-4321'),
+					 ('Maria Oliveira Santos', '23456789012', 'maria.santos@email.com', '(11)97654-3210'),
+					 ('Carlos Eduardo Ferreira', '34567890123', 'carlos.ferreira@email.com', '(11)96543-2109'),
+					 ('Ana Paula Rodrigues', '45678901234', 'ana.rodrigues@email.com', '(11)95432-1098'),
+					 ('Roberto Almeida Costa', '56789012345', 'roberto.costa@email.com', '(11)94321-0987'),
+					 ('Fernanda Martins Souza', '67890123456', 'fernanda.souza@email.com', '(11)93210-9876'),
+					 ('Lucas Henrique Barbosa', '78901234567', 'lucas.barbosa@email.com', '(11)92109-8765'),
+					 ('Juliana Carvalho Mendes', '89012345678', 'juliana.mendes@email.com', '(11)91098-7654'),
+					 ('Marcos Vinicius Lima', '90123456789', 'marcos.lima@email.com', '(11)98987-6543'),
+					 ('Patricia Gomes Ribeiro', '01234567890', 'patricia.ribeiro@email.com', '(11)97876-5432'),
+					 ('Auto Peças São Paulo LTDA', '12345678000195', 'contato@autopecas-sp.com.br', '(11)3456-7890'),
+					 ('Transportadora Rota Sul LTDA', '23456789000106', 'contato@rotasul.com.br', '(11)3345-6789'),
+					 ('Construtora Horizonte LTDA', '34567890000117', 'financeiro@horizonte.com.br', '(11)3234-5678'),
+					 ('Logística Brasil Express LTDA', '45678901000128', 'contato@brasilexpress.com.br', '(11)3123-4567'),
+					 ('Comercial Oliveira e Filhos LTDA', '56789012000139', 'comercial@oliveiraefilhos.com.br', '(11)3012-3456');
+
+CREATE TABLE Cores (
+	id INT PRIMARY KEY IDENTITY(1,1),
+	nome VARCHAR(30) UNIQUE NOT NULL
+);
+
+INSERT INTO Cores (nome)
+		   VALUES ('Branco'),
+				  ('Preto'),
+				  ('Prata'),
+				  ('Cinza'),
+				  ('Vermelho'),
+				  ('Azul'),
+				  ('Azul Marinho'),
+				  ('Verde'),
+				  ('Amarelo'),
+				  ('Laranja'),
+				  ('Marrom'),
+				  ('Bege'),
+				  ('Dourado'),
+				  ('Vinho'),
+				  ('Grafite');
+
+CREATE TABLE Marcas_Veiculo (
+	id INT PRIMARY KEY IDENTITY(1,1),
+	nome VARCHAR(50) UNIQUE NOT NULL
+);
+
+INSERT INTO Marcas_Veiculo (nome)
+					VALUES ('Toyota'),
+						   ('Honda'),
+						   ('Volkswagen'),
+						   ('Chevrolet'),
+						   ('Ford'),
+						   ('Fiat'),
+						   ('Hyundai'),
+						   ('Renault'),
+						   ('Nissan'),
+						   ('Jeep'),
+						   ('BMW'),
+						   ('Mercedes-Benz'),
+						   ('Audi'),
+						   ('Volvo'),
+						   ('Mitsubishi'),
+						   ('Peugeot'),
+						   ('Citroën'),
+						   ('Kia'),
+						   ('BYD'),
+						   ('Chery');
+
+CREATE TABLE Tipos_Veiculo (
+	id INT PRIMARY KEY IDENTITY(1,1),
+	nome VARCHAR(50) UNIQUE NOT NULL
+);
+
+INSERT INTO Tipos_Veiculo (nome)
+				   VALUES ('Carro'),
+						  ('Motocicleta'),
+						  ('Caminhão'),
+						  ('Ônibus'),
+						  ('Van'),
+						  ('Caminhonete'),
+						  ('Micro-ônibus'),
+						  ('Ciclomotor'),
+						  ('Triciclo'),
+						  ('Quadriciclo'),
+						  ('Trator'),
+						  ('Motorhome');
+
+CREATE TABLE Modelos_Veiculo (
+	id INT PRIMARY KEY IDENTITY(1,1),
+	nome VARCHAR(50) UNIQUE NOT NULL,
+	fk_marca INT NOT NULL,
+	fk_tipoVeiculo INT NOT NULL
+);
+
+ALTER TABLE Modelos_Veiculo
+ADD CONSTRAINT fk_modelosVeiculo_marcasVeiculo
+FOREIGN KEY (fk_marca) REFERENCES Marcas_Veiculo (id);
+
+ALTER TABLE Modelos_Veiculo
+ADD CONSTRAINT fk_modelosVeiculo_tiposVeiculo
+FOREIGN KEY (fk_tipoVeiculo) REFERENCES Tipos_Veiculo (id);
+
+INSERT INTO Modelos_Veiculo (nome, fk_marca, fk_tipoVeiculo)
+						VALUES
+							-- TOYOTA
+							('Corolla', 1, 1),
+							('Hilux', 1, 6),
+							('Yaris', 1, 1),
+							('SW4', 1, 1),
+
+							-- HONDA
+							('Civic', 2, 1),
+							('City', 2, 1),
+							('HR-V', 2, 1),
+							('CG 160', 2, 2),
+
+							-- VOLKSWAGEN
+							('Gol', 3, 1),
+							('Polo', 3, 1),
+							('T-Cross', 3, 1),
+							('Amarok', 3, 6),
+
+							-- CHEVROLET
+							('Onix', 4, 1),
+							('Cruze', 4, 1),
+							('Tracker', 4, 1),
+							('S10', 4, 6),
+
+							-- FORD
+							('Ranger', 5, 6),
+							('Territory', 5, 1),
+
+							-- FIAT
+							('Argo', 6, 1),
+							('Strada', 6, 6),
+
+							-- HYUNDAI
+							('HB20', 7, 1),
+							('Creta', 7, 1),
+
+							-- RENAULT
+							('Kwid', 8, 1),
+							('Duster', 8, 1),
+
+							-- NISSAN
+							('Kicks', 9, 1),
+							('Frontier', 9, 6),
+
+							-- JEEP
+							('Compass', 10, 1),
+							('Renegade', 10, 1),
+
+							-- BMW
+							('320i', 11, 1),
+							('X1', 11, 1);
+
+CREATE TABLE Veiculos (
+	id INT PRIMARY KEY IDENTITY(1,1),
+	chassi VARCHAR(30) UNIQUE NOT NULL,
+	ano_fabricacao SMALLINT NOT NULL,
+	placa VARCHAR(10) NOT NULL,
+	fk_cliente INT NOT NULL,
+	fk_cor INT,
+	fk_modelo INT NOT NULL
+);
+
+ALTER TABLE Veiculos
+ADD CONSTRAINT fk_veiculos_clientes
+FOREIGN KEY (fk_cliente) REFERENCES Clientes (id);
+
+ALTER TABLE Veiculos
+ADD CONSTRAINT fk_veiculos_cores
+FOREIGN KEY (fk_cor) REFERENCES Cores (id);
+
+ALTER TABLE Veiculos
+ADD CONSTRAINT fk_veiculos_modelosVeiculo
+FOREIGN KEY (fk_modelo) REFERENCES Modelos_Veiculo (id);
+
+INSERT INTO Veiculos (chassi, ano_fabricacao, placa, fk_cliente, fk_cor, fk_modelo)
+				VALUES
+					-- TOYOTA
+					('9BWZZZ377VT004251', 2022, 'ABC1D23', 1, 1, 1),
+					('9BWZZZ377VT004252', 2023, 'DEF2G34', 2, 2, 2),
+					('9BWZZZ377VT004253', 2021, 'GHI3J45', 3, 3, 3),
+	
+					-- HONDA
+					('93HFA1650NZ100001', 2022, 'JKL4M56', 4, 4, 5),
+					('93HFA1650NZ100002', 2023, 'MNO5P67', 5, 5, 6),
+					('9C2KC2500PR100001', 2023, 'PQR6S78', 6, 6, 8),
+	
+					-- VOLKSWAGEN
+					('9BWZZZ377VT004254', 2020, 'STU7V89', 7, 7, 9),
+					('9BWZZZ377VT004255', 2024, 'VWX8Y90', 8, 8, 10),
+					('9BWZZZ377VT004256', 2023, 'YZA9B12', 9, 9, 11),
+					('9BWZZZ377VT004257', 2022, 'BCD0E34', 10, 10, 12),
+	
+					-- CHEVROLET
+					('9BGKS48U0NG100001', 2022, 'EFG1H23', 11, 11, 13),
+					('9BGKS48U0NG100002', 2021, 'HIJ2K34', 12, 12, 14),
+					('9BGKS48U0NG100003', 2024, 'KLM3N45', 13, 13, 15),
+					('9BGKS48U0NG100004', 2023, 'NOP4Q56', 14, 14, 16),
+	
+					-- FORD
+					('9BFZK53A0NB100001', 2023, 'QRS5T67', 15, 15, 17),
+	
+					-- FIAT
+					('9BD358A1NPY100001', 2022, 'TUV6W78', 1, 1, 19),
+					('9BD281A1NPY100001', 2023, 'WXY7Z89', 2, 2, 20),
+	
+					-- HYUNDAI
+					('9BHBG51CAKP100001', 2021, 'ZAB8C90', 3, 3, 21),
+	
+					-- RENAULT
+					('93YRBAMH0NJ100001', 2022, 'CDE9F12', 4, 4, 23),
+	
+					-- BMW
+					('WBA8E9C50GK100001', 2023, 'FGH0J34', 5, 5, 29);
+
+CREATE TABLE Status_Ordem_Servicos (
+	id INT PRIMARY KEY IDENTITY(1,1),
+	nome VARCHAR(25) UNIQUE NOT NULL
+);
+
+INSERT INTO Status_Ordem_Servicos (nome)
+						   VALUES ('Aberta'),
+								  ('Aguardando Diagnóstico'),
+								  ('Em Diagnóstico'),
+								  ('Aguardando Aprovação'),
+								  ('Aguardando Peças'),
+								  ('Em Execução'),
+								  ('Concluída'),
+								  ('Cancelada');
+
+CREATE TABLE Servicos (
+	id INT PRIMARY KEY IDENTITY(1,1),
+	nome VARCHAR(100) UNIQUE NOT NULL,
+	preco DECIMAL(18,2) NOT NULL
+);
+
+INSERT INTO Servicos (nome, preco)
+				VALUES
+					-- MANUTENÇÃO PREVENTIVA
+					('Troca de Óleo do Motor', 180.00),
+					('Troca de Filtro de Óleo', 45.00),
+					('Troca de Filtro de Ar', 65.00),
+					('Troca de Filtro de Combustível', 85.00),
+					('Troca de Filtro de Cabine', 70.00),
+					('Revisão Preventiva Completa', 450.00),
+
+					-- FREIOS
+					('Troca de Pastilhas de Freio', 180.00),
+					('Troca de Discos de Freio', 280.00),
+					('Troca de Fluido de Freio', 120.00),
+					('Revisão do Sistema de Freios', 150.00),
+
+					-- MOTOR
+					('Retífica de Cabeçote', 1800.00),
+					('Troca de Correia Dentada', 650.00),
+					('Troca de Velas de Ignição', 160.00),
+					('Limpeza de Bicos Injetores', 220.00),
+					('Diagnóstico Eletrônico do Motor', 150.00),
+
+					-- SUSPENSÃO E DIREÇÃO
+					('Alinhamento de Direção', 100.00),
+					('Balanceamento de Rodas', 80.00),
+					('Troca de Amortecedores', 550.00),
+					('Troca de Buchas da Suspensão', 250.00),
+					('Revisão da Suspensão', 180.00),
+
+					-- AR-CONDICIONADO E ELÉTRICA
+					('Recarga de Gás do Ar-Condicionado', 250.00),
+					('Higienização do Ar-Condicionado', 120.00),
+					('Troca de Bateria', 80.00),
+					('Revisão do Sistema Elétrico', 200.00),
+
+					-- TRANSMISSÃO
+					('Troca de Óleo do Câmbio', 350.00);
+
+CREATE TABLE Ordem_Servicos (
+	id INT PRIMARY KEY IDENTITY(1,1),
+	problema_relatado TEXT NOT NULL,
+	diagnostico_mecanico TEXT,
+	data_abertura DATETIME NOT NULL,
+	previsao_conclusao DATE NOT NULL,
+	valor_total DECIMAL(18,2) NOT NULL DEFAULT 0.0,
+	ativo BIT DEFAULT 1,
+	fk_cliente INT NOT NULL,
+	fk_veiculo INT NOT NULL,
+	fk_status INT NOT NULL
+);
+
+ALTER TABLE Ordem_Servicos
+ADD CONSTRAINT fk_ordemServicos_clientes
+FOREIGN KEY (fk_cliente) REFERENCES Clientes (id);
+
+ALTER TABLE Ordem_Servicos
+ADD CONSTRAINT fk_ordemServicos_veiculos
+FOREIGN KEY (fk_veiculo) REFERENCES Veiculos (id);
+
+ALTER TABLE Ordem_Servicos
+ADD CONSTRAINT fk_ordemServicos_statusOrdemServicos
+FOREIGN KEY (fk_status) REFERENCES Status_Ordem_Servicos (id);
+
+INSERT INTO Ordem_Servicos (problema_relatado, diagnostico_mecanico, data_abertura, previsao_conclusao, valor_total, ativo, fk_cliente, fk_veiculo, fk_status)
+VALUES
+-- ORDENS ABERTAS E EM DIAGNÓSTICO
+('Veículo apresenta barulho ao frear.', NULL, '2026-12-01 08:30:00', '2026-12-13', 0.00, 1, 1, 1, 1),
+
+('Motor apresenta dificuldade na partida.', 'Possível falha nas velas de ignição.', '2026-12-01 09:15:00', '2026-12-14', 160.00, 1, 2, 2, 3),
+
+('Ar-condicionado não está refrigerando.', NULL, '2026-12-02 10:00:00', '2026-12-15', 0.00, 1, 3, 3, 2),
+
+('Veículo apresenta vibração em altas velocidades.', 'Necessário realizar balanceamento das rodas.', '2026-12-02 13:20:00', '2026-12-13', 80.00, 1, 4, 4, 4),
+
+-- ORDENS AGUARDANDO APROVAÇÃO
+('Suspensão apresenta ruídos em terrenos irregulares.', 'Amortecedores apresentam desgaste excessivo.', '2026-12-03 08:00:00', '2026-12-16', 550.00, 1, 5, 5, 4),
+
+('Luz de injeção acesa no painel.', 'Identificada falha no sistema de injeção eletrônica.', '2026-12-03 11:30:00', '2026-12-17', 220.00, 1, 6, 6, 4),
+
+-- ORDENS AGUARDANDO PEÇAS
+('Veículo apresenta perda de potência.', 'Necessária substituição do filtro de combustível.', '2026-12-04 09:00:00', '2026-12-18', 85.00, 1, 7, 7, 5),
+
+('Freios apresentam ruído metálico.', 'Pastilhas de freio estão desgastadas.', '2026-12-04 14:10:00', '2026-12-16', 180.00, 1, 8, 8, 5),
+
+-- ORDENS EM EXECUÇÃO
+('Necessária revisão periódica do veículo.', 'Identificada necessidade de troca de óleo e filtros.', '2026-12-05 08:45:00', '2026-12-13', 295.00, 1, 9, 9, 6),
+
+('Veículo apresenta dificuldade nas trocas de marcha.', 'Óleo do câmbio apresenta sinais de degradação.', '2026-12-05 10:30:00', '2026-12-14', 350.00, 1, 10, 10, 6),
+
+('Direção apresenta desalinhamento.', 'Necessário realizar alinhamento e balanceamento.', '2026-12-06 09:20:00', '2026-12-13', 180.00, 1, 11, 11, 6),
+
+-- ORDENS CONCLUÍDAS
+('Veículo apresenta superaquecimento do motor.', 'Identificada necessidade de revisão do sistema de arrefecimento.', '2026-11-20 08:00:00', '2026-11-22', 450.00, 1, 12, 12, 7),
+
+('Motor apresenta ruídos durante funcionamento.', 'Correia dentada apresenta desgaste e necessita substituição.', '2026-11-21 09:30:00', '2026-11-24', 650.00, 1, 13, 13, 7),
+
+('Veículo apresenta falhas no sistema elétrico.', 'Identificado problema no circuito elétrico.', '2026-11-22 10:00:00', '2026-11-25', 200.00, 1, 14, 14, 7),
+
+('Necessária manutenção preventiva completa.', 'Realizada revisão geral dos componentes do veículo.', '2026-11-23 08:15:00', '2026-11-26', 450.00, 1, 15, 15, 7),
+
+-- ORDENS CANCELADAS
+('Cliente solicitou orçamento para troca de amortecedores.', 'Necessária substituição dos amortecedores dianteiros.', '2026-11-24 09:00:00', '2026-11-27', 550.00, 0, 1, 16, 8),
+
+('Veículo apresenta problemas no ar-condicionado.', 'Necessária recarga do gás refrigerante.', '2026-11-25 10:00:00', '2026-11-28', 250.00, 0, 2, 17, 8),
+
+-- NOVAS ORDENS
+('Veículo apresenta falhas durante aceleração.', NULL, '2026-12-07 08:30:00', '2026-12-15', 0.00, 1, 3, 18, 1),
+
+('Necessária substituição das pastilhas de freio.', 'Pastilhas apresentam desgaste avançado.', '2026-12-07 13:00:00', '2026-12-14', 180.00, 1, 4, 19, 6);
+
+CREATE TABLE Itens_Ordem_Servicos (
+	id INT PRIMARY KEY IDENTITY(1,1),
+	quantidade INT NOT NULL,
+	valor_unitario DECIMAL(18,2) NOT NULL,
+	fk_servico INT NOT NULL,
+	fk_ordemServico INT NOT NULL
+);
+
+ALTER TABLE Itens_Ordem_Servicos
+ADD CONSTRAINT fk_itensOrdemServicos_servicos
+FOREIGN KEY (fk_servico) REFERENCES Servicos (id);
+
+ALTER TABLE Itens_Ordem_Servicos
+ADD CONSTRAINT fk_itensOrdemServicos_ordemServicos
+FOREIGN KEY (fk_ordemServico) REFERENCES Ordem_Servicos (id);
+
+INSERT INTO Itens_Ordem_Servicos (quantidade, valor_unitario, fk_servico, fk_ordemServico)
+							VALUES
+								-- ORDEM 1
+								(1, 180.00, 7, 1),
+								(1, 280.00, 8, 1),
+
+								-- ORDEM 2
+								(1, 160.00, 13, 2),
+
+								-- ORDEM 3
+								(1, 250.00, 21, 3),
+								(1, 120.00, 22, 3),
+
+								-- ORDEM 4
+								(1, 80.00, 17, 4),
+
+								-- ORDEM 5
+								(2, 275.00, 18, 5),
+
+								-- ORDEM 6
+								(1, 220.00, 14, 6),
+								(1, 150.00, 15, 6),
+
+								-- ORDEM 7
+								(1, 85.00, 4, 7),
+
+								-- ORDEM 8
+								(1, 180.00, 7, 8),
+
+								-- ORDEM 9
+								(1, 180.00, 1, 9),
+								(1, 45.00, 2, 9),
+								(1, 70.00, 5, 9),
+
+								-- ORDEM 10
+								(1, 350.00, 25, 10),
+
+								-- ORDEM 11
+								(1, 100.00, 16, 11),
+								(1, 80.00, 17, 11),
+
+								-- ORDEM 12
+								(1, 150.00, 15, 12),
+								(1, 200.00, 24, 12),
+								(1, 100.00, 16, 12),
+
+								-- ORDEM 13
+								(1, 650.00, 12, 13),
+
+								-- ORDEM 14
+								(1, 200.00, 24, 14),
+
+								-- ORDEM 15
+								(1, 120.00, 22, 15),
+								(1, 80.00, 17, 15),
+
+								-- ORDEM 16
+								(1, 450.00, 6, 16),
+
+								-- ORDEM 17
+								(2, 275.00, 18, 17),
+
+								-- ORDEM 18
+								(1, 250.00, 21, 18),
+
+								-- ORDEM 19
+								(1, 150.00, 15, 19);
