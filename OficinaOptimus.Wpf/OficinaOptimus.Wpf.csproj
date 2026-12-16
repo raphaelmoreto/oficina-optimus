@@ -8,4 +8,9 @@
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\OficinaOptimus.Application\OficinaOptimus.Application.csproj" />
+    <ProjectReference Include="..\OficinaOptimus.IoC\OficinaOptimus.IoC.csproj" />
+  </ItemGroup>
+
 </Project>
