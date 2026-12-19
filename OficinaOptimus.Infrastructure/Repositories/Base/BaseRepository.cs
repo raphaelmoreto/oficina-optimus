@@ -11,7 +11,7 @@ namespace OficinaOptimus.Infrastructure.Repositories.Base
 
         public BaseRepository(IDatabaseConnection dbConnection) => DbConnection = dbConnection;
 
-        private IDbConnection CreateConnection()
+        protected IDbConnection CreateConnection()
         {
             return DbConnection.GetConnection();
         }

@@ -7,11 +7,13 @@ namespace OficinaOptimus.Infrastructure.Connection
 {
     public class DatabaseConnection : IDatabaseConnection
     {
-        private readonly IConfiguration configuration;
-
         private readonly string connectionString;
 
-        public DatabaseConnection(string connectionString) => this.connectionString = connectionString;
+        public DatabaseConnection(IConfiguration configuration)
+        {
+            this.connectionString = configuration.GetConnectionString("OficinaOptimus")
+                ?? throw new InvalidOperationException("CONNECTION STRING 'OficinaOptimus' NÃO ENCONTRADA NO appsettings.json");
+        }
 
         public IDbConnection GetConnection() => new SqlConnection(connectionString);
     }

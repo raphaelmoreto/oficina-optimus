@@ -13,4 +13,18 @@
     <ProjectReference Include="..\OficinaOptimus.IoC\OficinaOptimus.IoC.csproj" />
   </ItemGroup>
 
+	<!--SERVE PARA QUE TODA VEZ QUE COMPILAR, COPIE O "appsettings.json" PARA JUNTO DO ".exe" NO CAMINHO:
+	"bin\Debug\net9.0-windows\"
+	POIS, QUANDO EXECUTA O PROGRAMA O "Host" NÃO ENCONTRA O "appsettings.json"-->
+  <ItemGroup>
+    <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="ViewModels\" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="9.0.23" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="9.0.23" />
+  </ItemGroup>
+
 </Project>

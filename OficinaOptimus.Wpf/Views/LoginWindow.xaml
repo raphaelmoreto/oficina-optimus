@@ -1,0 +1,75 @@
+﻿<Window x:Class="OficinaOptimus.Wpf.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Oficina Optimus - Login"
+        Width="820" Height="500"
+        FontFamily="Segoe UI"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown">
+
+    <!-- "WindowStyle=None" + "AllowsTransparency" REMOVEM A BARRA PADRÃO DO WINDOWS E PERMITEM CANTOS ARREDONDADOS -->
+    <Border CornerRadius="12" Background="White">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- ===== LADO ESQUERDO: IDENTIDADE DA OFICINA ===== -->
+            <Border Grid.Column="0" Background="{StaticResource BrushGrafite}" CornerRadius="12,0,0,12">
+                <Grid Margin="40">
+                    <StackPanel VerticalAlignment="Center">
+                        <Border Width="60" Height="6" CornerRadius="3" HorizontalAlignment="Left"
+                                Background="{StaticResource BrushAmarelo}" Margin="0,0,0,20"/>
+
+                        <TextBlock Text="OFICINA" Foreground="White" FontSize="36" FontWeight="Light"/>
+                        <TextBlock Text="OPTIMUS" Foreground="{StaticResource BrushAmarelo}"
+                                   FontSize="44" FontWeight="Bold" Margin="0,-10,0,0"/>
+
+                        <TextBlock Text="Gestão de clientes, veículos e ordens de serviço."
+                                   Foreground="{StaticResource BrushCinza}" FontSize="14"
+                                   TextWrapping="Wrap" Margin="0,20,0,0"/>
+                    </StackPanel>
+
+                    <!-- TRÊS FAIXAS DECORATIVAS NO RODAPÉ -->
+                    <UniformGrid Rows="1" Width="120" Height="4" HorizontalAlignment="Left" VerticalAlignment="Bottom">
+                        <Border Background="{StaticResource BrushVermelho}"/>
+                        <Border Background="{StaticResource BrushAzul}"/>
+                        <Border Background="{StaticResource BrushAmarelo}"/>
+                    </UniformGrid>
+                </Grid>
+            </Border>
+
+            <!-- ===== LADO DIREITO: FORMULÁRIO ===== -->
+            <Grid Grid.Column="1">
+                <Button Content="✕" Style="{StaticResource BotaoFechar}"
+                        HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,10,10,0"
+                        Click="BtnFechar_Click"/>
+
+                <StackPanel VerticalAlignment="Center" Margin="50,0">
+                    <TextBlock Text="Bem-vindo" FontSize="28" FontWeight="Bold" Foreground="{StaticResource BrushAzul}"/>
+                    <TextBlock Text="Entre com seu usuário e senha" FontSize="13"
+                               Foreground="{StaticResource BrushGrafite}" Opacity="0.7"/>
+
+                    <TextBlock Text="USUÁRIO" Style="{StaticResource Rotulo}" Margin="0,30,0,6"/>
+                    <TextBox x:Name="TxtUsuario" Style="{StaticResource CampoTexto}"/>
+
+                    <TextBlock Text="SENHA" Style="{StaticResource Rotulo}" Margin="0,16,0,6"/>
+                    <PasswordBox x:Name="TxtSenha" Style="{StaticResource CampoSenha}"/>
+
+                    <!-- MENSAGEM DE ERRO (ESCONDIDA ATÉ PRECISAR) -->
+                    <TextBlock x:Name="TxtErro" Foreground="{StaticResource BrushVermelho}" FontSize="12"
+                               TextWrapping="Wrap" Margin="0,10,0,0" Visibility="Collapsed"/>
+
+                    <!-- "IsDefault=True" FAZ O ENTER ACIONAR ESTE BOTÃO -->
+                    <Button x:Name="BtnEntrar" Content="ENTRAR" Style="{StaticResource BotaoPrimario}"
+                            Margin="0,20,0,0" IsDefault="True" Click="BtnEntrar_Click"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
