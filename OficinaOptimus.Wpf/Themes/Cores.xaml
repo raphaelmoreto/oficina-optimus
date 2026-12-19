@@ -17,4 +17,10 @@
     <!-- VARIAÇÃO DO VERMELHO PARA O EFEITO DE "MOUSE EM CIMA" DO BOTÃO -->
     <SolidColorBrush x:Key="BrushVermelhoEscuro" Color="#A8181F"/>
 
+    <!-- VARIAÇÃO DO GRAFITE PARA O ITEM SELECIONADO / "MOUSE EM CIMA" DO MENU LATERAL -->
+    <SolidColorBrush x:Key="BrushGrafiteClaro" Color="#3A3A3A"/>
+
+    <!-- FUNDO CLARO DA ÁREA DE CONTEÚDO (ONDE AS PÁGINAS APARECEM) -->
+    <SolidColorBrush x:Key="BrushFundoConteudo" Color="#F4F5F7"/>
+
 </ResourceDictionary>

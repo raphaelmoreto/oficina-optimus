@@ -33,8 +33,13 @@ namespace OficinaOptimus.Wpf
                 .ConfigureServices((contexto, dependencias) =>
                 {
                     dependencias.ConfigurarDependencias(contexto.Configuration);
-                    dependencias.AddSingleton<MainWindow>();
+                    // JANELAS
+                    // "MainWindow" PASSOU A SER TRANSIENT: AO FAZER LOGOUT ELA É FECHADA, E NO PRÓXIMO LOGIN PRECISAMOS DE UMA NOVA
+                    dependencias.AddTransient<MainWindow>();
                     dependencias.AddTransient<LoginWindow>(); // TRANSIENT: UMA JANELA FECHADA NÃO PODE SER REABERTA, ENTÃO SEMPRE CRIAMOS UMA NOVA
+
+                    // PÁGINAS (APARECEM DENTRO DA "MainWindow", NA ÁREA DE CONTEÚDO)
+                    dependencias.AddTransient<HomeView>();
                 })
                 .Build();
         }
@@ -52,6 +57,12 @@ namespace OficinaOptimus.Wpf
             // SEM ESTA LINHA, AO FECHAR O LOGIN (ANTES DA PRINCIPAL ABRIR) O APP SERIA ENCERRADO
             ShutdownMode = ShutdownMode.OnExplicitShutdown;
 
+            AbrirLogin();
+        }
+
+        // FOI SEPARADO EM UM MÉTODO PRÓPRIO PORQUE É USADO EM DOIS MOMENTOS: AO INICIAR O APP E AO FAZER LOGOUT
+        private void AbrirLogin()
+        {
             // "GetRequiredService<LoginWindow>()" SOLICITA AO DI UMA INSTÂNCIA DE "LoginWindow". NA LINHA 37 FIZEMOS: "dependencias.AddTransient<LoginWindow>()". JUSTAMENTE POR ISSO QUE O DI SABE COMO FORNECER ESSA CLASSE
             var login = _host.Services.GetRequiredService<LoginWindow>();
 
@@ -70,6 +81,17 @@ namespace OficinaOptimus.Wpf
                 // USUÁRIO FECHOU O LOGIN SEM ENTRAR
                 Shutdown();
             }
+        }
+
+        // CHAMADO PELO BOTÃO "Sair" DA "MainWindow": FECHA A JANELA PRINCIPAL E VOLTA PARA O LOGIN
+        public void Logout()
+        {
+            // SEM ESTA LINHA, FECHAR A JANELA PRINCIPAL ENCERRARIA O APP (POR CAUSA DO "OnMainWindowClose")
+            ShutdownMode = ShutdownMode.OnExplicitShutdown;
+
+            MainWindow?.Close();
+
+            AbrirLogin();
         }
 
         // "OnExit" É O MÉTODO DE ENCERRAMENTO DA APLICAÇÃO

@@ -24,8 +24,8 @@ namespace OficinaOptimus.IoC
             services.AddTransient<IClienteService, ClienteService>();
 
             // INFRASTRUCTURE
-            services.AddScoped<IDatabaseConnection, DatabaseConnection>();
-            services.AddScoped<IClienteRepository, ClienteRepository>();
+            services.AddTransient<IDatabaseConnection, DatabaseConnection>();
+            services.AddTransient<IClienteRepository, ClienteRepository>();
             services.AddTransient<IUsuarioRepository, UsuarioRepository>();
 
             return services;

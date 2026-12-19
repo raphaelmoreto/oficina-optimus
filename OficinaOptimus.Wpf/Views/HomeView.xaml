@@ -1,0 +1,110 @@
+<UserControl x:Class="OficinaOptimus.Wpf.Views.HomeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignWidth="1040" d:DesignHeight="680">
+
+    <!-- "UserControl" É UM PEDAÇO DE TELA REUTILIZÁVEL. ELE NÃO ABRE SOZINHO:
+         FICA DENTRO DA "MainWindow", NO "ContentControl" DA ÁREA DE CONTEÚDO -->
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="32">
+
+            <!-- SAUDAÇÃO -->
+            <TextBlock Text="Bem-vindo à Oficina Optimus" FontSize="26" FontWeight="Bold"
+                       Foreground="{StaticResource BrushGrafite}"/>
+            <TextBlock Text="Acompanhe aqui um resumo da oficina." FontSize="14"
+                       Foreground="{StaticResource BrushGrafite}" Opacity="0.7" Margin="0,4,0,0"/>
+
+            <!-- ===== CARTÕES DE INDICADORES =====
+                 "UniformGrid" DIVIDE O ESPAÇO EM COLUNAS DO MESMO TAMANHO.
+                 A MARGEM NEGATIVA COMPENSA A MARGEM DOS CARTÕES, PARA ALINHAR COM O TEXTO ACIMA -->
+            <UniformGrid Columns="4" Margin="-8,24,-8,0">
+
+                <!-- CLIENTES -->
+                <Border Style="{StaticResource Cartao}" Margin="8">
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="CLIENTES" Style="{StaticResource TituloCartao}"/>
+                            <TextBlock x:Name="TxtTotalClientes" Text="--" Style="{StaticResource ValorCartao}"/>
+                        </StackPanel>
+                        <Border Width="42" Height="42" CornerRadius="21" Background="{StaticResource BrushAzul}"
+                                HorizontalAlignment="Right" VerticalAlignment="Top">
+                            <TextBlock Text="&#xE716;" FontFamily="Segoe MDL2 Assets" FontSize="18" Foreground="White"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- VEÍCULOS -->
+                <Border Style="{StaticResource Cartao}" Margin="8">
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="VEÍCULOS" Style="{StaticResource TituloCartao}"/>
+                            <TextBlock x:Name="TxtTotalVeiculos" Text="--" Style="{StaticResource ValorCartao}"/>
+                        </StackPanel>
+                        <Border Width="42" Height="42" CornerRadius="21" Background="{StaticResource BrushGrafite}"
+                                HorizontalAlignment="Right" VerticalAlignment="Top">
+                            <TextBlock Text="&#xE804;" FontFamily="Segoe MDL2 Assets" FontSize="18" Foreground="White"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- OS EM ANDAMENTO -->
+                <Border Style="{StaticResource Cartao}" Margin="8">
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="OS EM ANDAMENTO" Style="{StaticResource TituloCartao}"/>
+                            <TextBlock x:Name="TxtOsAndamento" Text="--" Style="{StaticResource ValorCartao}"/>
+                        </StackPanel>
+                        <Border Width="42" Height="42" CornerRadius="21" Background="{StaticResource BrushAmarelo}"
+                                HorizontalAlignment="Right" VerticalAlignment="Top">
+                            <TextBlock Text="&#xE90F;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                                       Foreground="{StaticResource BrushGrafite}"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- OS CONCLUÍDAS -->
+                <Border Style="{StaticResource Cartao}" Margin="8">
+                    <Grid>
+                        <StackPanel>
+                            <TextBlock Text="OS CONCLUÍDAS" Style="{StaticResource TituloCartao}"/>
+                            <TextBlock x:Name="TxtOsConcluidas" Text="--" Style="{StaticResource ValorCartao}"/>
+                        </StackPanel>
+                        <Border Width="42" Height="42" CornerRadius="21" Background="{StaticResource BrushVermelho}"
+                                HorizontalAlignment="Right" VerticalAlignment="Top">
+                            <TextBlock Text="&#xE73E;" FontFamily="Segoe MDL2 Assets" FontSize="18" Foreground="White"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </Grid>
+                </Border>
+            </UniformGrid>
+
+            <!-- ===== PRIMEIROS PASSOS ===== -->
+            <Border Style="{StaticResource Cartao}" Margin="0,24,0,0">
+                <StackPanel>
+                    <TextBlock Text="Primeiros passos" FontSize="16" FontWeight="SemiBold"
+                               Foreground="{StaticResource BrushAzul}" Margin="0,0,0,12"/>
+
+                    <TextBlock FontSize="14" Foreground="{StaticResource BrushGrafite}" Margin="0,0,0,6">
+                        <Run Text="1." FontWeight="Bold" Foreground="{StaticResource BrushVermelho}"/>
+                        <Run Text="Cadastre os clientes no menu"/> <Run Text="Clientes" FontWeight="SemiBold"/>
+                    </TextBlock>
+                    <TextBlock FontSize="14" Foreground="{StaticResource BrushGrafite}" Margin="0,0,0,6">
+                        <Run Text="2." FontWeight="Bold" Foreground="{StaticResource BrushVermelho}"/>
+                        <Run Text="Vincule os veículos a cada cliente no menu"/> <Run Text="Veículos" FontWeight="SemiBold"/>
+                    </TextBlock>
+                    <TextBlock FontSize="14" Foreground="{StaticResource BrushGrafite}">
+                        <Run Text="3." FontWeight="Bold" Foreground="{StaticResource BrushVermelho}"/>
+                        <Run Text="Abra e acompanhe os atendimentos no menu"/> <Run Text="Ordens de Serviço" FontWeight="SemiBold"/>
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
