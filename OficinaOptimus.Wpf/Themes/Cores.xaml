@@ -14,6 +14,12 @@
     <SolidColorBrush x:Key="BrushAmarelo"  Color="{StaticResource CorAmarelo}"/>
     <SolidColorBrush x:Key="BrushGrafite"  Color="{StaticResource CorGrafite}"/>
 
+    <!-- LINHAS DIVISÓRIAS DA TABELA -->
+    <SolidColorBrush x:Key="BrushLinha" Color="#E6E7EA"/>
+
+    <!-- AZUL BEM CLARO: LINHA SELECIONADA NA TABELA E "MOUSE EM CIMA" DO BOTÃO SECUNDÁRIO -->
+    <SolidColorBrush x:Key="BrushAzulClaro" Color="#E8EDF8"/>
+
     <!-- VARIAÇÃO DO VERMELHO PARA O EFEITO DE "MOUSE EM CIMA" DO BOTÃO -->
     <SolidColorBrush x:Key="BrushVermelhoEscuro" Color="#A8181F"/>
 

@@ -1,0 +1,109 @@
+﻿<UserControl x:Class="OficinaOptimus.Wpf.Views.ClientesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid Margin="32">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="360"/>
+            <!-- FORMULÁRIO -->
+            <ColumnDefinition Width="24"/>
+            <!-- ESPAÇO -->
+            <ColumnDefinition Width="*"/>
+            <!-- LISTA -->
+        </Grid.ColumnDefinitions>
+
+        <!-- ===================== FORMULÁRIO ===================== -->
+        <Border Grid.Column="0" Style="{StaticResource Cartao}" VerticalAlignment="Top">
+            <StackPanel>
+                <TextBlock x:Name="TxtTituloFormulario" Text="Novo cliente" FontSize="18" FontWeight="SemiBold"
+                           Foreground="{StaticResource BrushAzul}"/>
+                <TextBlock Text="Campos com * são obrigatórios" FontSize="12" Opacity="0.6"
+                           Foreground="{StaticResource BrushGrafite}" Margin="0,2,0,18"/>
+
+                <!-- "MaxLength" IMPEDE DIGITAR MAIS DO QUE A COLUNA DO BANCO ACEITA -->
+                <TextBlock Text="NOME *" Style="{StaticResource Rotulo}"/>
+                <TextBox x:Name="TxtNome" Style="{StaticResource CampoTexto}" MaxLength="100"/>
+
+                <TextBlock Text="CPF / CNPJ *" Style="{StaticResource Rotulo}" Margin="0,14,0,6"/>
+                <TextBox x:Name="TxtCnpjCpf" Style="{StaticResource CampoTexto}" MaxLength="18"/>
+
+                <TextBlock Text="E-MAIL *" Style="{StaticResource Rotulo}" Margin="0,14,0,6"/>
+                <TextBox x:Name="TxtEmail" Style="{StaticResource CampoTexto}" MaxLength="100"/>
+
+                <TextBlock Text="TELEFONE *" Style="{StaticResource Rotulo}" Margin="0,14,0,6"/>
+                <TextBox x:Name="TxtTelefone" Style="{StaticResource CampoTexto}" MaxLength="15"/>
+
+                <!-- MENSAGEM DE SUCESSO (AZUL) OU ERRO (VERMELHO) -->
+                <TextBlock x:Name="TxtMensagem" FontSize="12" TextWrapping="Wrap"
+                           Margin="0,14,0,0" Visibility="Collapsed"/>
+
+                <Grid Margin="0,20,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button Grid.Column="0" Content="LIMPAR" Style="{StaticResource BotaoSecundario}"
+                            Click="BtnLimpar_Click"/>
+                    <Button Grid.Column="2" x:Name="BtnSalvar" Content="SALVAR" Style="{StaticResource BotaoPrimario}"
+                            Click="BtnSalvar_Click"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- ===================== LISTA ===================== -->
+        <Border Grid.Column="2" Style="{StaticResource Cartao}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <!-- TÍTULO + PESQUISA -->
+                    <RowDefinition Height="*"/>
+                    <!-- TABELA -->
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0" Margin="0,0,0,16">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Clientes cadastrados" FontSize="18" FontWeight="SemiBold"
+                                   Foreground="{StaticResource BrushAzul}"/>
+                        <TextBlock x:Name="TxtTotal" FontSize="12" Opacity="0.6" Foreground="{StaticResource BrushGrafite}"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" FontSize="14" Opacity="0.6"
+                                   VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <TextBox x:Name="TxtPesquisa" Style="{StaticResource CampoTexto}" Width="260"
+                                 ToolTip="Pesquisar por nome, CPF/CNPJ ou e-mail"
+                                 TextChanged="TxtPesquisa_TextChanged"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- "Binding Nome" LIGA A COLUNA À PROPRIEDADE "Nome" DE CADA "ClienteOutputDto" DA LISTA -->
+                <DataGrid x:Name="GridClientes" Grid.Row="1" Style="{StaticResource Tabela}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="NOME"       Binding="{Binding Nome}"     Width="2*"/>
+                        <DataGridTextColumn Header="CPF / CNPJ" Binding="{Binding Cnpj_Cpf}" Width="*"/>
+                        <DataGridTextColumn Header="E-MAIL"     Binding="{Binding Email}"    Width="2*"/>
+                        <DataGridTextColumn Header="TELEFONE"   Binding="{Binding Telefone}" Width="*"/>
+
+                        <!-- COLUNA COM BOTÕES: CADA LINHA GANHA SEU PRÓPRIO "EDITAR" E "EXCLUIR" -->
+                        <DataGridTemplateColumn Header="AÇÕES" Width="90">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button Content="&#xE70F;" ToolTip="Editar"
+                                                Style="{StaticResource BotaoAcaoTabela}"
+                                                Foreground="{StaticResource BrushAzul}" Click="BtnEditar_Click"/>
+                                        <Button Content="&#xE74D;" ToolTip="Excluir"
+                                                Style="{StaticResource BotaoAcaoTabela}"
+                                                Foreground="{StaticResource BrushVermelho}" Click="BtnExcluir_Click"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

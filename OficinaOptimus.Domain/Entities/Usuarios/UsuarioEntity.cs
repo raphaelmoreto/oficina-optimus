@@ -1,7 +1,6 @@
 ﻿using Dapper.Contrib.Extensions;
-using Flunt.Notifications;
-using Flunt.Validations;
-using OficinaOptimus.Domain.Entities.Base;
+using OficinaOptimus.Domain.Entities._base;
+using OficinaOptimus.Domain.Validations;
 
 namespace OficinaOptimus.Domain.Entities.Usuarios
 {
@@ -60,7 +59,7 @@ namespace OficinaOptimus.Domain.Entities.Usuarios
         {
             Clear();
 
-            AddNotifications(new Contract<Notification>()
+            AddNotifications(new Contract()
                 .Requires()
                 .IsNotNullOrWhiteSpace(Nome, "Nome", "NOME DO USUÁRIO É OBRIGATÓRIO")
                 .IsNotNullOrWhiteSpace(Login, "Login", "LOGIN DO USUÁRIO É OBRIGATÓRIO")

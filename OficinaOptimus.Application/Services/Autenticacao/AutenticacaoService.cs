@@ -2,7 +2,7 @@
 using OficinaOptimus.Application.Interfaces.Services.Autenticacao;
 using OficinaOptimus.Application.Interfaces.Services.StandardResponse;
 using OficinaOptimus.Application.Services._base;
-using OficinaOptimus.Domain.Interfaces.Repositories.Usuario;
+using OficinaOptimus.Domain.Interfaces.Repositories.Usuarios;
 
 namespace OficinaOptimus.Application.Services.Autenticacao
 {

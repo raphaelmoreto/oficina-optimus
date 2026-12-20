@@ -2,6 +2,17 @@ CREATE DATABASE OficinaOptimus;
 
 USE OficinaOptimus;
 
+CREATE TABLE Usuarios (
+	id INT PRIMARY KEY IDENTITY(1,1),
+	nome VARCHAR(100) NOT NULL,
+	login VARCHAR(50) UNIQUE NOT NULL,
+	senha_hash VARCHAR(255) NOT NULL,
+	ativo BIT NOT NULL DEFAULT 1
+);
+
+INSERT INTO Usuarios (nome, login, senha_hash)
+			  VALUES ('ADMINISTRADOR', 'admin', '$2a$11$xSjcbYS7r0JcUdcMZ22Cr.27fI0tK.9or5KUu3xJtkp0br54tm0pG');
+
 CREATE TABLE Clientes (
 	id INT PRIMARY KEY IDENTITY(1,1),
 	nome VARCHAR(100) NOT NULL,

@@ -1,6 +1,6 @@
 ﻿namespace OficinaOptimus.Domain.Enums.OrdemServicos
 {
-    public enum EStatusOrdemServicos
+    public enum eStatusOrdemServicos
     {
         ABERTA = 1,
         AGUARDANDO_DIAGNOSTICO = 2,

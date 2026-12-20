@@ -1,6 +1,6 @@
 ﻿using OficinaOptimus.Application.Interfaces.Services.StandardResponse;
 
-namespace OficinaOptimus.Application.Interfaces.Services.Base
+namespace OficinaOptimus.Application.Interfaces.Services._base
 {
     public interface IDelete
     {

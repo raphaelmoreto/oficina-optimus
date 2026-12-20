@@ -1,11 +1,11 @@
 ﻿using Dapper;
 using OficinaOptimus.Domain.Entities.Usuarios;
-using OficinaOptimus.Domain.Interfaces.Repositories.Usuario;
+using OficinaOptimus.Domain.Interfaces.Repositories.Usuarios;
 using OficinaOptimus.Infrastructure.Interfaces;
-using OficinaOptimus.Infrastructure.Repositories.Base;
+using OficinaOptimus.Infrastructure.Repositories._base;
 using System.Text;
 
-namespace OficinaOptimus.Infrastructure.Repositories.Usuario
+namespace OficinaOptimus.Infrastructure.Repositories.Usuarios
 {
     public class UsuarioRepository : BaseRepository<UsuarioEntity>, IUsuarioRepository
     {

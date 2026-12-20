@@ -1,12 +1,11 @@
 ﻿using Dapper.Contrib.Extensions;
-using Flunt.Notifications;
-using Flunt.Validations;
-using OficinaOptimus.Domain.Entities.Base;
+using OficinaOptimus.Domain.Entities._base;
+using OficinaOptimus.Domain.Validations;
 
 namespace OficinaOptimus.Domain.Entities.Veiculos
 {
     [Table("Veiculos")]
-    public class VeiculosEntity : BaseEntity<VeiculosEntity>
+    public class VeiculoEntity : BaseEntity<VeiculoEntity>
     {
         public string Chassi { get; private set; } = string.Empty;
 
@@ -20,9 +19,9 @@ namespace OficinaOptimus.Domain.Entities.Veiculos
 
         public int Fk_Modelo { get; private set; }
 
-        private VeiculosEntity() { }
+        private VeiculoEntity() { }
 
-        public VeiculosEntity(string chassi, int anoFabricacao, string placa, int fkCliente, int fkCor, int fkModelo)
+        public VeiculoEntity(string chassi, int anoFabricacao, string placa, int fkCliente, int fkCor, int fkModelo)
         {
             SetChassi(chassi);
             SetAnoPublicacao(anoFabricacao);
@@ -32,7 +31,7 @@ namespace OficinaOptimus.Domain.Entities.Veiculos
             SetFkModelo(fkModelo);
         }
 
-        public override bool Atualizar(VeiculosEntity entidade)
+        public override bool Atualizar(VeiculoEntity entidade)
         {
             SetChassi(entidade.Chassi);
             SetAnoPublicacao(entidade.Ano_Fabricacao);
@@ -95,10 +94,10 @@ namespace OficinaOptimus.Domain.Entities.Veiculos
         {
             Clear();
 
-            AddNotifications(new Contract<Notification>()
+            AddNotifications(new Contract()
                 .Requires()
                 .IsNotNullOrWhiteSpace(Chassi, "Chassi", "CHASSI NÃO PODE SER NULO/VÁZIO")
-                .AreNotEquals(Ano_Fabricacao, DateTime.MinValue, "Ano de Fabricação", "ANO DE FABRICAÇÃO NÃO PODE SER NULO/VÁZIO")
+                .IsGreaterThan(Ano_Fabricacao, 1900, "Ano de Fabricação", "ANO DE FABRICAÇÃO INVÁLIDO")
                 .IsNotNullOrWhiteSpace(Placa, "Placa", "PLACA NÃO PODE SER NULO/VÁZIO")
                 .IsGreaterThan(Fk_Cliente, 0, "Cliente", "CLIENTE NÃO DECLARADO")
                 .IsGreaterThan(Fk_Cor, 0, "Cor", "COR DO CARRO NÃO DECLARADA")

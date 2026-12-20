@@ -1,26 +1,25 @@
 ﻿using Dapper.Contrib.Extensions;
-using Flunt.Notifications;
-using Flunt.Validations;
-using OficinaOptimus.Domain.Entities.Base;
+using OficinaOptimus.Domain.Entities._base;
+using OficinaOptimus.Domain.Validations;
 
 namespace OficinaOptimus.Domain.Entities.Servicos
 {
     [Table("Servicos")]
-    public class ServicosEntity : BaseEntity<ServicosEntity>
+    public class ServicoEntity : BaseEntity<ServicoEntity>
     {
         public string Nome { get; protected set; } = string.Empty;
 
         public decimal Preco { get; protected set; }
 
-        private ServicosEntity() { }
+        private ServicoEntity() { }
 
-        public ServicosEntity(string nome, decimal preco)
+        public ServicoEntity(string nome, decimal preco)
         {
             SetNome(nome);
             SetPreco(preco);
         }
 
-        public override bool Atualizar(ServicosEntity servicos)
+        public override bool Atualizar(ServicoEntity servicos)
         {
             SetNome(servicos.Nome);
             SetPreco(servicos.Preco);
@@ -45,7 +44,7 @@ namespace OficinaOptimus.Domain.Entities.Servicos
         {
             Clear();
 
-            AddNotifications(new Contract<Notification>()
+            AddNotifications(new Contract()
                 .Requires()
                 .IsNotNullOrWhiteSpace(Nome, "Nome", "NOME DO CLIENTE É OBRIGATÓRIO")
                 .IsGreaterThan(Preco, 0.0m, "Preço", "PREÇO DO SERVIÇO É OBRIGATÓRIO")

@@ -1,8 +1,7 @@
 ﻿using Dapper.Contrib.Extensions;
-using Flunt.Notifications;
-using Flunt.Validations;
-using OficinaOptimus.Domain.Entities.Base;
+using OficinaOptimus.Domain.Entities._base;
 using OficinaOptimus.Domain.Enums.OrdemServicos;
+using OficinaOptimus.Domain.Validations;
 
 namespace OficinaOptimus.Domain.Entities.OrdemServicos
 {
@@ -23,11 +22,11 @@ namespace OficinaOptimus.Domain.Entities.OrdemServicos
 
         public int Fk_Veiculo { get; private set; }
 
-        public EStatusOrdemServicos Fk_Status { get; private set; }
+        public eStatusOrdemServicos Fk_Status { get; private set; }
 
         private OrdemServicoEntity() { }
 
-        public OrdemServicoEntity(string problemaRelatado, string diagnostivoMecanico, decimal valorTotal, int fkCliente, int fkVeiculo, EStatusOrdemServicos fkStatus)
+        public OrdemServicoEntity(string problemaRelatado, string diagnostivoMecanico, decimal valorTotal, int fkCliente, int fkVeiculo, eStatusOrdemServicos fkStatus)
         {
             SetProblemaRelatado(problemaRelatado);
             SetDiagnosticoMecanico(diagnostivoMecanico);
@@ -89,17 +88,17 @@ namespace OficinaOptimus.Domain.Entities.OrdemServicos
             Fk_Veiculo = fkVeiculo;
         }
 
-        public void SetFkStatus() => Fk_Status = EStatusOrdemServicos.ABERTA;
+        public void SetFkStatus() => Fk_Status = eStatusOrdemServicos.ABERTA;
 
         //ToDo: VERIFCIAR SE A LÓGICA ESTÁ CERTA DEPOIS
-        public void AtualizarFkStatus(EStatusOrdemServicos fkStatus) => Fk_Status = fkStatus;
+        public void AtualizarFkStatus(eStatusOrdemServicos fkStatus) => Fk_Status = fkStatus;
 
         public override bool Validar()
         {
             Clear();
 
             //ToDo: VERIFICAR SE SOMENTE ESSES VALORES DEVEM SER OBRIGATÓRIOS
-            AddNotifications(new Contract<Notification>()
+            AddNotifications(new Contract()
                 .Requires()
                 .IsNotNullOrWhiteSpace(Problema_Relatado, "Problema relatado", "PROBLEMA RELATADO NÃO PODE SER NULO/VÁZIO")
                 .IsGreaterThan(Valor_Total, 0.0m, "Valor total", "VALOR TOTAL DO LIVRO OBRIGATÓRIO")

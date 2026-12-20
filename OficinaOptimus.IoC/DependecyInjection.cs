@@ -1,15 +1,15 @@
 ﻿using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using OficinaOptimus.Application.Interfaces.Services.Autenticacao;
-using OficinaOptimus.Application.Interfaces.Services.Cliente;
+using OficinaOptimus.Application.Interfaces.Services.Clientes;
 using OficinaOptimus.Application.Services.Autenticacao;
-using OficinaOptimus.Application.Services.Cliente;
-using OficinaOptimus.Domain.Interfaces.Repositories.Cliente;
-using OficinaOptimus.Domain.Interfaces.Repositories.Usuario;
+using OficinaOptimus.Application.Services.Clientes;
+using OficinaOptimus.Domain.Interfaces.Repositories.Clientes;
+using OficinaOptimus.Domain.Interfaces.Repositories.Usuarios;
 using OficinaOptimus.Infrastructure.Connection;
 using OficinaOptimus.Infrastructure.Interfaces;
-using OficinaOptimus.Infrastructure.Repositories.Cliente;
-using OficinaOptimus.Infrastructure.Repositories.Usuario;
+using OficinaOptimus.Infrastructure.Repositories.Clientes;
+using OficinaOptimus.Infrastructure.Repositories.Usuarios;
 
 namespace OficinaOptimus.IoC
 {

@@ -1,5 +1,5 @@
 ﻿
-namespace OficinaOptimus.Domain.Interfaces.Repositories.Base
+namespace OficinaOptimus.Domain.Interfaces.Repositories._base
 {
     public interface IGetAll<T> where T : class
     {

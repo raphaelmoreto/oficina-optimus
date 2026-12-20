@@ -1,9 +1,9 @@
 ﻿using Dapper.Contrib.Extensions;
-using OficinaOptimus.Domain.Interfaces.Repositories.Base;
+using OficinaOptimus.Domain.Interfaces.Repositories._base;
 using OficinaOptimus.Infrastructure.Interfaces;
 using System.Data;
 
-namespace OficinaOptimus.Infrastructure.Repositories.Base
+namespace OficinaOptimus.Infrastructure.Repositories._base
 {
     public abstract class BaseRepository<T> : IDelete<T>, IGetAll<T>, IGetById<T>, IInsert<T>, IUpdate<T> where T : class
     {
@@ -40,7 +40,7 @@ namespace OficinaOptimus.Infrastructure.Repositories.Base
             return await connection.InsertAsync(entity) > 0;
         }
 
-        public async Task<bool> Update(T entity)
+        public virtual async Task<bool> Update(T entity)
         {
             using var connection = CreateConnection();
             return await connection.UpdateAsync(entity);
