@@ -24,6 +24,8 @@ namespace OficinaOptimus.Domain.Entities.OrdemServicos
 
         public eStatusOrdemServicos Fk_Status { get; private set; }
 
+        public bool Ativo { get; private set; } = true;
+
         private OrdemServicoEntity() { }
 
         public OrdemServicoEntity(string problemaRelatado, string diagnostivoMecanico, decimal valorTotal, int fkCliente, int fkVeiculo, eStatusOrdemServicos fkStatus)
@@ -92,6 +94,10 @@ namespace OficinaOptimus.Domain.Entities.OrdemServicos
 
         //ToDo: VERIFCIAR SE A LÓGICA ESTÁ CERTA DEPOIS
         public void AtualizarFkStatus(eStatusOrdemServicos fkStatus) => Fk_Status = fkStatus;
+
+        public void Ativar() => Ativo = true;
+
+        public void Desativar() => Ativo = false;
 
         public override bool Validar()
         {

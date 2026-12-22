@@ -1,6 +1,5 @@
 ﻿using OficinaOptimus.Application.Dtos.Clientes;
 using OficinaOptimus.Application.Interfaces.Services.Clientes;
-using OficinaOptimus.Application.Interfaces.Services.StandardResponse;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -13,9 +12,6 @@ namespace OficinaOptimus.Wpf.Views
 
         // LISTA COMPLETA VINDA DO BANCO. A PESQUISA FILTRA EM CIMA DELA, SEM IR AO BANCO DE NOVO
         private List<ClienteOutputDto> clientes = [];
-
-        // "null" = CADASTRANDO UM NOVO | COM VALOR = EDITANDO O CLIENTE DESTE "Id"
-        private int? idClienteEmEdicao;
 
         public ClientesView(IClienteService clienteService)
         {
@@ -47,85 +43,45 @@ namespace OficinaOptimus.Wpf.Views
 
             var filtrados = string.IsNullOrWhiteSpace(termo)
                 ? clientes
-                : clientes.Where(c => 
-                    c.Nome.Contains(termo, StringComparison.OrdinalIgnoreCase) || 
+                : clientes.Where(c =>
+                    c.Nome.Contains(termo, StringComparison.OrdinalIgnoreCase) ||
                     c.Cnpj_Cpf.Contains(termo, StringComparison.OrdinalIgnoreCase) ||
                     c.Email.Contains(termo, StringComparison.OrdinalIgnoreCase)).ToList();
 
             GridClientes.ItemsSource = filtrados;
-            TxtTotal.Text = $"{GridClientes.Items.Count} cliente(s)";
+            TxtTotal.Text = $"{filtrados.Count} cliente(s)";
         }
 
         private void TxtPesquisa_TextChanged(object sender, TextChangedEventArgs e) => AplicarFiltro();
 
-        // ===== FORMULÁRIO =====
+        // ===== CADASTRAR E ALTERAR (MODAL) =====
 
-        private async void BtnSalvar_Click(object sender, RoutedEventArgs e)
+        private async void BtnCadastrar_Click(object sender, RoutedEventArgs e) => await AbrirModal();
+
+        // O "DataContext" DO BOTÃO É O "ClienteOutputDto" DA LINHA ONDE ELE ESTÁ
+        private async void BtnEditar_Click(object sender, RoutedEventArgs e)
         {
-            BtnSalvar.IsEnabled = false;
-
-            try
-            {
-                var dto = new ClienteInputDto(TxtNome.Text, TxtCnpjCpf.Text, TxtEmail.Text, TxtTelefone.Text);
-
-                // SE NÃO ESTÁ EDITANDO, É CADASTRO NOVO
-                var resposta = idClienteEmEdicao is null
-                    ? await clienteService.Insert(dto)
-                    : await clienteService.Update(idClienteEmEdicao.Value, dto);
-
-                if (!resposta.Success)
-                {
-                    MostrarMensagem(MontarTextoErro(resposta), erro: true);
-                    return;
-                }
-
-                LimparFormulario();
-                MostrarMensagem(resposta.Mensagem, erro: false);
-                await CarregarClientes();
-            }
-            catch (Exception)
-            {
-                MostrarMensagem("ERRO AO SALVAR O CLIENTE. VERIFIQUE A CONEXÃO COM O BANCO", erro: true);
-            }
-            finally
-            {
-                BtnSalvar.IsEnabled = true;
-            }
+            if ((sender as Button)?.DataContext is ClienteOutputDto cliente)
+                await AbrirModal(cliente);
         }
 
-        private void BtnLimpar_Click(object sender, RoutedEventArgs e) => LimparFormulario();
-
-        private void LimparFormulario()
+        // SEM CLIENTE = CADASTRO | COM CLIENTE = ALTERAÇÃO
+        private async Task AbrirModal(ClienteOutputDto? cliente = null)
         {
-            idClienteEmEdicao = null;
-
-            TxtNome.Clear();
-            TxtCnpjCpf.Clear();
-            TxtEmail.Clear();
-            TxtTelefone.Clear();
-
             TxtMensagem.Visibility = Visibility.Collapsed;
-            TxtNome.Focus();
-        }
 
-        // ===== AÇÕES DA TABELA =====
+            // "Owner" É A JANELA DONA DO MODAL: ELE ABRE CENTRALIZADO NELA E ELA FICA BLOQUEADA ATÉ ELE FECHAR
+            var modal = new ClienteModal(clienteService, cliente) { Owner = Window.GetWindow(this) };
 
-        // O "DataContext" DO BOTÃO É O ITEM DA LINHA ONDE ELE ESTÁ, OU SEJA, O "ClienteOutputDto" DAQUELA LINHA
-        private void BtnEditar_Click(object sender, RoutedEventArgs e)
-        {
-            if ((sender as Button)?.DataContext is not ClienteOutputDto cliente)
+            // CANCELAR OU ESC DEVOLVEM "false": NÃO HÁ NADA PARA ATUALIZAR
+            if (modal.ShowDialog() != true)
                 return;
 
-            idClienteEmEdicao = cliente.Id;
-
-            TxtNome.Text = cliente.Nome;
-            TxtCnpjCpf.Text = cliente.Cnpj_Cpf;
-            TxtEmail.Text = cliente.Email;
-            TxtTelefone.Text = cliente.Telefone;
-
-            TxtMensagem.Visibility = Visibility.Collapsed;
-            TxtNome.Focus();
+            MostrarMensagem(modal.MensagemSucesso, erro: false);
+            await CarregarClientes();
         }
+
+        // ===== EXCLUIR =====
 
         private async void BtnExcluir_Click(object sender, RoutedEventArgs e)
         {
@@ -141,35 +97,18 @@ namespace OficinaOptimus.Wpf.Views
             try
             {
                 var resposta = await clienteService.Delete(cliente.Id);
+                MostrarMensagem(resposta.Mensagem, erro: !resposta.Success);
 
-                if (!resposta.Success)
-                {
-                    MostrarMensagem(MontarTextoErro(resposta), erro: true);
-                    return;
-                }
-
-                // SE EXCLUIU O CLIENTE QUE ESTAVA SENDO EDITADO, LIMPA O FORMULÁRIO
-                if (idClienteEmEdicao == cliente.Id)
-                    LimparFormulario();
-
-                MostrarMensagem(resposta.Mensagem, erro: false);
-                await CarregarClientes();
+                if (resposta.Success)
+                    await CarregarClientes();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MostrarMensagem($"ERRO INESPERADO: {ex.Message}", erro: true);
+                MostrarMensagem("ERRO AO EXCLUIR O CLIENTE. VERIFIQUE A CONEXÃO COM O BANCO", erro: true);
             }
         }
 
         // ===== MENSAGENS =====
-
-        // SE O SERVICE DEVOLVEU A LISTA DE ERROS DO FLUNT, MOSTRA UM POR LINHA
-        private static string MontarTextoErro(IStandardResponse resposta)
-        {
-            return resposta.Notificacoes.Count == 0
-                ? resposta.Mensagem
-                : $"{resposta.Mensagem}\n• {string.Join("\n• ", resposta.Notificacoes)}";
-        }
 
         private void MostrarMensagem(string mensagem, bool erro)
         {

@@ -8,7 +8,6 @@
 
   <ItemGroup>
     <PackageReference Include="Dapper.Contrib" Version="2.0.78" />
-    <PackageReference Include="Flunt" Version="2.0.5" />
   </ItemGroup>
 
 </Project>

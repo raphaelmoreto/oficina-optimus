@@ -19,6 +19,8 @@ namespace OficinaOptimus.Domain.Entities.Veiculos
 
         public int Fk_Modelo { get; private set; }
 
+        public bool Ativo { get; private set; } = true;
+
         private VeiculoEntity() { }
 
         public VeiculoEntity(string chassi, int anoFabricacao, string placa, int fkCliente, int fkCor, int fkModelo)
@@ -89,6 +91,10 @@ namespace OficinaOptimus.Domain.Entities.Veiculos
 
             Fk_Modelo = fkModelo;
         }
+
+        public void Ativar() => Ativo = true;
+
+        public void Desativar() => Ativo = false;
 
         public override bool Validar()
         {

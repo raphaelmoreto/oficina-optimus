@@ -1,0 +1,60 @@
+﻿<Window x:Class="OficinaOptimus.Wpf.Views.ClienteModal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Cliente"
+        Width="480" SizeToContent="Height"
+        FontFamily="Segoe UI"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False">
+
+    <!-- A "Margin" DEIXA ESPAÇO EM VOLTA PARA A SOMBRA APARECER -->
+    <Border Margin="20" Padding="28" CornerRadius="12" Background="White"
+            BorderBrush="{StaticResource BrushCinza}" BorderThickness="1">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="20" ShadowDepth="2" Direction="270" Opacity="0.3"/>
+        </Border.Effect>
+
+        <StackPanel>
+            <TextBlock x:Name="TxtTitulo" Text="Novo cliente" FontSize="20" FontWeight="SemiBold"
+                       Foreground="{StaticResource BrushAzul}"/>
+            <TextBlock Text="Campos com * são obrigatórios" FontSize="12" Opacity="0.6"
+                       Foreground="{StaticResource BrushGrafite}" Margin="0,2,0,18"/>
+
+            <TextBlock Text="NOME *" Style="{StaticResource Rotulo}"/>
+            <TextBox x:Name="TxtNome" Style="{StaticResource CampoTexto}" MaxLength="100"/>
+
+            <TextBlock Text="CPF / CNPJ *" Style="{StaticResource Rotulo}" Margin="0,14,0,6"/>
+            <TextBox x:Name="TxtCnpjCpf" Style="{StaticResource CampoTexto}" MaxLength="18"/>
+
+            <TextBlock Text="E-MAIL *" Style="{StaticResource Rotulo}" Margin="0,14,0,6"/>
+            <TextBox x:Name="TxtEmail" Style="{StaticResource CampoTexto}" MaxLength="100"/>
+
+            <TextBlock Text="TELEFONE *" Style="{StaticResource Rotulo}" Margin="0,14,0,6"/>
+            <TextBox x:Name="TxtTelefone" Style="{StaticResource CampoTexto}" MaxLength="15"/>
+
+            <!-- MENSAGEM DE ERRO (ESCONDIDA ATÉ PRECISAR) -->
+            <TextBlock x:Name="TxtErro" Foreground="{StaticResource BrushVermelho}" FontSize="12"
+                       TextWrapping="Wrap" Margin="0,14,0,0" Visibility="Collapsed"/>
+
+            <Grid Margin="0,24,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- "IsCancel" = TECLA ESC. ELE JÁ FECHA O MODAL SOZINHO, NÃO PRECISA DE "Click" -->
+                <Button x:Name="BtnCancelar" Grid.Column="0" Content="Cancelar" IsCancel="True"
+                        Style="{StaticResource BotaoSecundario}"/>
+
+                <!-- "IsDefault" = TECLA ENTER -->
+                <Button x:Name="BtnSalvar" Grid.Column="2" Content="Salvar" IsDefault="True"
+                        Style="{StaticResource BotaoPrimario}" Click="BtnSalvar_Click"/>
+            </Grid>
+        </StackPanel>
+    </Border>
+</Window>

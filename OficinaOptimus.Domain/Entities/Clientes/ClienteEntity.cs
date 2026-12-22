@@ -15,6 +15,8 @@ namespace OficinaOptimus.Domain.Entities.Clientes
 
         public string Telefone { get; private set; } = string.Empty;
 
+        public bool Ativo { get; private set; } = true;
+
         private ClienteEntity() { }
 
         public ClienteEntity(string nome, string cnpj_cpf, string email, string telefone)
@@ -73,6 +75,10 @@ namespace OficinaOptimus.Domain.Entities.Clientes
 
             Telefone = telefone?.Trim().ToLower() ?? string.Empty;
         }
+
+        public void Ativar() => Ativo = true;
+
+        public void Desativar() => Ativo = false;
 
         public override bool Validar()
         {

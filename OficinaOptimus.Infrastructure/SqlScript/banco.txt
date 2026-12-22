@@ -7,7 +7,7 @@ CREATE TABLE Usuarios (
 	nome VARCHAR(100) NOT NULL,
 	login VARCHAR(50) UNIQUE NOT NULL,
 	senha_hash VARCHAR(255) NOT NULL,
-	ativo BIT NOT NULL DEFAULT 1
+	ativo BIT DEFAULT 1 NOT NULL
 );
 
 INSERT INTO Usuarios (nome, login, senha_hash)
@@ -18,7 +18,8 @@ CREATE TABLE Clientes (
 	nome VARCHAR(100) NOT NULL,
 	cnpj_cpf VARCHAR(30) UNIQUE NOT NULL,
 	email VARCHAR(100) UNIQUE NOT NULL,
-	telefone VARCHAR(15) NOT NULL
+	telefone VARCHAR(15) NOT NULL,
+	ativo BIT DEFAULT 1 NOT NULL
 );
 
 INSERT INTO Clientes (nome, cnpj_cpf, email, telefone)
@@ -182,7 +183,8 @@ CREATE TABLE Veiculos (
 	placa VARCHAR(10) NOT NULL,
 	fk_cliente INT NOT NULL,
 	fk_cor INT,
-	fk_modelo INT NOT NULL
+	fk_modelo INT NOT NULL,
+	ativo BIT DEFAULT 1 NOT NULL
 );
 
 ALTER TABLE Veiculos
@@ -303,8 +305,8 @@ CREATE TABLE Ordem_Servicos (
 	diagnostico_mecanico TEXT,
 	data_abertura DATETIME NOT NULL,
 	previsao_conclusao DATE NOT NULL,
-	valor_total DECIMAL(18,2) NOT NULL DEFAULT 0.0,
-	ativo BIT DEFAULT 1,
+	valor_total DECIMAL(18,2) DEFAULT 0.0 NOT NULL,
+	ativo BIT DEFAULT 1 NOT NULL,
 	fk_cliente INT NOT NULL,
 	fk_veiculo INT NOT NULL,
 	fk_status INT NOT NULL

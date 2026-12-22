@@ -22,10 +22,9 @@ namespace OficinaOptimus.Application.Services.Clientes
             if (cliente is null)
                 return StandardResponse.Error("CLIENTE NÃO ENCONTRADO");
 
-            if (await clienteRepository.PossuiVinculos(id))
-                return StandardResponse.Error("CLIENTE POSSUI VEÍCULOS OU ORDENS DE SERVIÇO E NÃO PODE SER EXCLUÍDO");
+            cliente.Desativar();
 
-            if (!await clienteRepository.Delete(cliente))
+            if (!await clienteRepository.Update(cliente))
                 return StandardResponse.Error("NÃO FOI POSSÍVEL EXCLUIR O CLIENTE");
 
             return StandardResponse.Ok("CLIENTE EXCLUÍDO COM SUCESSO");
@@ -51,10 +50,6 @@ namespace OficinaOptimus.Application.Services.Clientes
 
             if (!await clienteRepository.Insert(cliente))
                 return StandardResponse.Error("NÃO FOI POSSÍVEL CADASTRAR O CLIENTE");
-
-            var insert = await this.clienteRepository.Insert(cliente);
-            if (!insert)
-                return StandardResponse.Error("ERRO AO CADASTRAR CLIENTE");
 
             return StandardResponse.Ok("CLIENTE INSERIDO COM SUCESSO");
         }
