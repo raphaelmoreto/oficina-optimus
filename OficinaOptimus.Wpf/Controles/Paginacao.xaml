@@ -1,0 +1,8 @@
+﻿<UserControl x:Class="OficinaOptimus.Wpf.Controles.Paginacao"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Visibility="Collapsed">
+
+    <!-- OS BOTÕES SÃO CRIADOS NO CÓDIGO, PORQUE A QUANTIDADE DE PÁGINAS MUDA -->
+    <StackPanel x:Name="PainelBotoes" Orientation="Horizontal" HorizontalAlignment="Right"/>
+</UserControl>

@@ -1,4 +1,5 @@
-﻿using OficinaOptimus.Application.Dtos.Clientes;
+﻿using OficinaOptimus.Application.Dtos._base;
+using OficinaOptimus.Application.Dtos.Clientes;
 using OficinaOptimus.Application.Interfaces.Services.Clientes;
 using OficinaOptimus.Application.Interfaces.Services.StandardResponse;
 using OficinaOptimus.Application.Mapper.Clientes;
@@ -10,6 +11,9 @@ namespace OficinaOptimus.Application.Services.Clientes
     public class ClienteService : IClienteService
     {
         private readonly IClienteRepository clienteRepository;
+
+        // USADO PARA A PAGINAÇÃO
+        private const int TamanhoPagina = 16;
 
         public ClienteService(IClienteRepository clienteRepository)
         {
@@ -34,6 +38,20 @@ namespace OficinaOptimus.Application.Services.Clientes
         {
             var clientes = await this.clienteRepository.GetAll();
             return ClientesMapper.ToOutputDtoList(clientes);
+        }
+
+        public async Task<PaginacaoDto<ClienteOutputDto>> GetPaginacao(string pesquisa, int pagina)
+        {
+            var (clientes, total) = await clienteRepository.GetPaginacao(pesquisa, pagina, TamanhoPagina);
+
+            // "Ceiling" ARREDONDA PARA CIMA: 17 CLIENTES / 16 = 1,06 --> 2 PÁGINAS
+            var totalPaginas = Math.Max(1, (int)Math.Ceiling(total / (double)TamanhoPagina));
+
+            // A PÁGINA DEIXOU DE EXISTIR (EX.: EXCLUIU O ÚNICO CLIENTE DA ÚLTIMA): VOLTA PARA A ÚLTIMA QUE EXISTE
+            if (pagina > totalPaginas)
+                return await GetPaginacao(pesquisa, totalPaginas);
+
+            return new PaginacaoDto<ClienteOutputDto>(ClientesMapper.ToOutputDtoList(clientes), pagina, totalPaginas, total);
         }
 
         public async Task<IStandardResponse> Insert(ClienteInputDto dto)

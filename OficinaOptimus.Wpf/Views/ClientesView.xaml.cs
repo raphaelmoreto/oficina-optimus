@@ -3,6 +3,7 @@ using OficinaOptimus.Application.Interfaces.Services.Clientes;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows.Threading;
 
 namespace OficinaOptimus.Wpf.Views
 {
@@ -10,26 +11,51 @@ namespace OficinaOptimus.Wpf.Views
     {
         private readonly IClienteService clienteService;
 
-        // LISTA COMPLETA VINDA DO BANCO. A PESQUISA FILTRA EM CIMA DELA, SEM IR AO BANCO DE NOVO
-        private List<ClienteOutputDto> clientes = [];
+        // ESPERA O USUÁRIO PARAR DE DIGITAR ANTES DE PESQUISAR, PARA NÃO IR AO BANCO A CADA LETRA
+        private readonly DispatcherTimer timerPesquisa = new() { Interval = TimeSpan.FromMilliseconds(400) };
+
+        private int paginaAtual = 1;
+
+        // NÚMERO DA ÚLTIMA BUSCA FEITA. SERVE PARA DESCARTAR UMA RESPOSTA ANTIGA QUE CHEGOU ATRASADA
+        private int ultimaBusca;
 
         public ClientesView(IClienteService clienteService)
         {
             InitializeComponent();
             this.clienteService = clienteService;
 
+            timerPesquisa.Tick += async (_, _) =>
+            {
+                timerPesquisa.Stop();
+
+                // PESQUISA NOVA SEMPRE COMEÇA DA PÁGINA 1
+                await CarregarClientes(1);
+            };
+
             // QUANDO A PÁGINA APARECER, CARREGA A LISTA
-            Loaded += async (_, _) => await CarregarClientes();
+            Loaded += async (_, _) => await CarregarClientes(1);
         }
 
         // ===== LISTA =====
 
-        private async Task CarregarClientes()
+        private async Task CarregarClientes(int pagina)
         {
+            var busca = ++ultimaBusca;
+
             try
             {
-                clientes = (await clienteService.GetAll()).ToList();
-                AplicarFiltro();
+                var resultado = await clienteService.GetPaginacao(TxtPesquisa.Text.Trim(), pagina);
+
+                // ENQUANTO ESTA BUSCA RODAVA, COMEÇOU OUTRA MAIS NOVA: IGNORA ESTA
+                if (busca != ultimaBusca)
+                    return;
+
+                // USAMOS A PÁGINA QUE O SERVICE DEVOLVEU, PORQUE ELE PODE TER VOLTADO PARA A ÚLTIMA EXISTENTE
+                paginaAtual = resultado.PaginaAtual;
+
+                GridClientes.ItemsSource = resultado.Itens.ToList();
+                TxtTotal.Text = $"{resultado.TotalItens} cliente(s)";
+                Paginacao.Atualizar(resultado.PaginaAtual, resultado.TotalPaginas);
             }
             catch (Exception)
             {
@@ -37,22 +63,14 @@ namespace OficinaOptimus.Wpf.Views
             }
         }
 
-        private void AplicarFiltro()
+        // CADA LETRA DIGITADA REINICIA A CONTAGEM DO TIMER
+        private void TxtPesquisa_TextChanged(object sender, TextChangedEventArgs e)
         {
-            var termo = TxtPesquisa.Text.Trim();
-
-            var filtrados = string.IsNullOrWhiteSpace(termo)
-                ? clientes
-                : clientes.Where(c =>
-                    c.Nome.Contains(termo, StringComparison.OrdinalIgnoreCase) ||
-                    c.Cnpj_Cpf.Contains(termo, StringComparison.OrdinalIgnoreCase) ||
-                    c.Email.Contains(termo, StringComparison.OrdinalIgnoreCase)).ToList();
-
-            GridClientes.ItemsSource = filtrados;
-            TxtTotal.Text = $"{filtrados.Count} cliente(s)";
+            timerPesquisa.Stop();
+            timerPesquisa.Start();
         }
 
-        private void TxtPesquisa_TextChanged(object sender, TextChangedEventArgs e) => AplicarFiltro();
+        private async void Paginacao_PaginaSelecionada(object? sender, int pagina) => await CarregarClientes(pagina);
 
         // ===== CADASTRAR E ALTERAR (MODAL) =====
 
@@ -78,7 +96,7 @@ namespace OficinaOptimus.Wpf.Views
                 return;
 
             MostrarMensagem(modal.MensagemSucesso, erro: false);
-            await CarregarClientes();
+            await CarregarClientes(paginaAtual);
         }
 
         // ===== EXCLUIR =====
@@ -100,7 +118,7 @@ namespace OficinaOptimus.Wpf.Views
                 MostrarMensagem(resposta.Mensagem, erro: !resposta.Success);
 
                 if (resposta.Success)
-                    await CarregarClientes();
+                    await CarregarClientes(paginaAtual);
             }
             catch (Exception)
             {

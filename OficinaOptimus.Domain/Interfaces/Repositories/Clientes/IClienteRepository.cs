@@ -10,6 +10,8 @@ namespace OficinaOptimus.Domain.Interfaces.Repositories.Clientes
 
         Task<bool> ExisteEmail(string email, int idIgnorar = 0);
 
+        Task<(IEnumerable<ClienteEntity> Itens, int Total)> GetPaginacao(string pesquisa, int pagina, int tamanhoPagina);
+
         // TRUE SE O CLIENTE TEM VEÍCULOS OU ORDENS DE SERVIÇO (NESSE CASO NÃO PODE SER EXCLUÍDO)
         Task<bool> PossuiVinculos(int id);
     }
