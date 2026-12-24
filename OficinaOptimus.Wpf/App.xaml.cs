@@ -42,6 +42,8 @@ namespace OficinaOptimus.Wpf
                     dependencias.AddTransient<HomeView>();
                     dependencias.AddTransient<ClientesView>();
                     dependencias.AddTransient<VeiculosView>();
+                    dependencias.AddTransient<ServicosView>();
+                    dependencias.AddTransient<OrdemServicosView>();
                 })
                 .Build();
         }

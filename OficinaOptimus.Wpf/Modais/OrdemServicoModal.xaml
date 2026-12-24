@@ -1,0 +1,144 @@
+﻿<Window x:Class="OficinaOptimus.Wpf.Views.OrdemServicoModal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ordem de Serviço"
+        Width="800" SizeToContent="Height"
+        FontFamily="Segoe UI"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False">
+
+    <Border Margin="20" Padding="28,22" CornerRadius="12" Background="White"
+            BorderBrush="{StaticResource BrushCinza}" BorderThickness="1">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="20" ShadowDepth="2" Direction="270" Opacity="0.3"/>
+        </Border.Effect>
+
+        <StackPanel>
+            <TextBlock x:Name="TxtTitulo" Text="Nova ordem de serviço" FontSize="20" FontWeight="SemiBold"
+                       Foreground="{StaticResource BrushAzul}"/>
+            <TextBlock Text="Campos com * são obrigatórios" FontSize="12" Opacity="0.6"
+                       Foreground="{StaticResource BrushGrafite}" Margin="0,2,0,14"/>
+
+            <!-- CLIENTE | VEÍCULO | STATUS -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="200"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="CLIENTE *" Style="{StaticResource Rotulo}"/>
+                    <ComboBox x:Name="CmbCliente" Style="{StaticResource CampoSelecao}"
+                              DisplayMemberPath="Nome" SelectedValuePath="Id"
+                              SelectionChanged="CmbCliente_SelectionChanged"/>
+                </StackPanel>
+
+                <!-- SÓ MOSTRA OS VEÍCULOS DO CLIENTE ESCOLHIDO -->
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="VEÍCULO *" Style="{StaticResource Rotulo}"/>
+                    <ComboBox x:Name="CmbVeiculo" Style="{StaticResource CampoSelecao}"
+                              DisplayMemberPath="Nome" SelectedValuePath="Id"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="4">
+                    <TextBlock Text="STATUS *" Style="{StaticResource Rotulo}"/>
+                    <ComboBox x:Name="CmbStatus" Style="{StaticResource CampoSelecao}"
+                              DisplayMemberPath="Nome" SelectedValuePath="Id"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- PROBLEMA | DIAGNÓSTICO ("AcceptsReturn" = ENTER PULA LINHA) -->
+            <Grid Margin="0,12,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="PROBLEMA RELATADO *" Style="{StaticResource Rotulo}"/>
+                    <TextBox x:Name="TxtProblema" Style="{StaticResource CampoTexto}" Height="70" MaxLength="1000"
+                             TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="DIAGNÓSTICO DO MECÂNICO" Style="{StaticResource Rotulo}"/>
+                    <TextBox x:Name="TxtDiagnostico" Style="{StaticResource CampoTexto}" Height="70" MaxLength="1000"
+                             TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- ADICIONAR SERVIÇO -->
+            <Grid Margin="0,12,0,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="80"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="130"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="SERVIÇO" Style="{StaticResource Rotulo}"/>
+                    <ComboBox x:Name="CmbServico" Style="{StaticResource CampoSelecao}"
+                              DisplayMemberPath="Nome" SelectedValuePath="Id"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="QTD." Style="{StaticResource Rotulo}"/>
+                    <TextBox x:Name="TxtQuantidade" Style="{StaticResource CampoTexto}" Text="1" MaxLength="3"/>
+                </StackPanel>
+
+                <Button Grid.Column="4" Content="+ Adicionar" Height="40" VerticalAlignment="Bottom"
+                        Style="{StaticResource BotaoSecundario}" Click="BtnAdicionar_Click"/>
+            </Grid>
+
+            <DataGrid x:Name="GridItens" Style="{StaticResource Tabela}" Height="160" RowHeight="34">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="SERVIÇO"  Binding="{Binding ServicoNome}" Width="*"/>
+                    <DataGridTextColumn Header="QTD."     Binding="{Binding Quantidade}"  Width="60"/>
+                    <DataGridTextColumn Header="UNITÁRIO" Binding="{Binding Valor_Unitario, StringFormat=C2, ConverterCulture=pt-BR}" Width="120"/>
+                    <!-- "Mode=OneWay": "Subtotal" É SÓ CALCULADO, NÃO TEM "set" -->
+                    <DataGridTextColumn Header="SUBTOTAL" Binding="{Binding Subtotal, Mode=OneWay, StringFormat=C2, ConverterCulture=pt-BR}" Width="120"/>
+                    <DataGridTemplateColumn Width="50">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Content="&#xE74D;" ToolTip="Remover" Style="{StaticResource BotaoAcaoTabela}"
+                                        Foreground="{StaticResource BrushVermelho}" Click="BtnRemover_Click"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <TextBlock x:Name="TxtValorTotal" Text="Total: R$ 0,00" FontSize="16" FontWeight="SemiBold"
+                       Foreground="{StaticResource BrushAzul}" HorizontalAlignment="Right" Margin="0,8,0,0"/>
+
+            <!-- MENSAGEM DE ERRO (ESCONDIDA ATÉ PRECISAR) -->
+            <TextBlock x:Name="TxtErro" Foreground="{StaticResource BrushVermelho}" FontSize="12"
+                       TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed"/>
+
+            <Grid Margin="0,14,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Button x:Name="BtnCancelar" Grid.Column="0" Content="Cancelar" IsCancel="True"
+                        Style="{StaticResource BotaoSecundario}"/>
+
+                <!-- COMEÇA DESLIGADO: SÓ LIGA DEPOIS QUE AS LISTAS CARREGAREM -->
+                <Button x:Name="BtnSalvar" Grid.Column="2" Content="Salvar" IsEnabled="False"
+                        Style="{StaticResource BotaoPrimario}" Click="BtnSalvar_Click"/>
+            </Grid>
+        </StackPanel>
+    </Border>
+</Window>

@@ -11,6 +11,8 @@ namespace OficinaOptimus.Domain.Entities.Servicos
 
         public decimal Preco { get; protected set; }
 
+        public bool Ativo { get; private set; } = true;
+
         private ServicoEntity() { }
 
         public ServicoEntity(string nome, decimal preco)
@@ -38,7 +40,13 @@ namespace OficinaOptimus.Domain.Entities.Servicos
         {
             if (preco == Preco)
                 return;
+
+            Preco = Math.Round(preco, 2, MidpointRounding.AwayFromZero);
         }
+
+        public void Ativar() => Ativo = true;
+
+        public void Desativar() => Ativo = false;
 
         public override bool Validar()
         {
@@ -46,8 +54,8 @@ namespace OficinaOptimus.Domain.Entities.Servicos
 
             AddNotifications(new Contract()
                 .Requires()
-                .IsNotNullOrWhiteSpace(Nome, "Nome", "NOME DO CLIENTE É OBRIGATÓRIO")
-                .IsGreaterThan(Preco, 0.0m, "Preço", "PREÇO DO SERVIÇO É OBRIGATÓRIO")
+                .IsNotNullOrWhiteSpace(Nome, "Nome", "NOME DO SERVIÇO É OBRIGATÓRIO")
+                .IsGreaterThan(Preco, 0.0m, "Preço", "PREÇO DO SERVIÇO DEVE SER MAIOR QUE ZERO")
             );
 
             return IsValid;

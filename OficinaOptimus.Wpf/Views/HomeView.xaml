@@ -84,24 +84,29 @@
                 </Border>
             </UniformGrid>
 
-            <!-- ===== PRIMEIROS PASSOS ===== -->
+            <!-- ===== ORDENS ATRASADAS ===== -->
             <Border Style="{StaticResource Cartao}" Margin="0,24,0,0">
                 <StackPanel>
-                    <TextBlock Text="Primeiros passos" FontSize="16" FontWeight="SemiBold"
-                               Foreground="{StaticResource BrushAzul}" Margin="0,0,0,12"/>
+                    <TextBlock Text="Ordens de serviço atrasadas" FontSize="16" FontWeight="SemiBold"
+                   Foreground="{StaticResource BrushAzul}"/>
+                    <TextBlock x:Name="TxtResumoAtrasadas" Text="Carregando..." FontSize="13" Opacity="0.7"
+                   Foreground="{StaticResource BrushGrafite}" Margin="0,4,0,12"/>
 
-                    <TextBlock FontSize="14" Foreground="{StaticResource BrushGrafite}" Margin="0,0,0,6">
-                        <Run Text="1." FontWeight="Bold" Foreground="{StaticResource BrushVermelho}"/>
-                        <Run Text="Cadastre os clientes no menu"/> <Run Text="Clientes" FontWeight="SemiBold"/>
-                    </TextBlock>
-                    <TextBlock FontSize="14" Foreground="{StaticResource BrushGrafite}" Margin="0,0,0,6">
-                        <Run Text="2." FontWeight="Bold" Foreground="{StaticResource BrushVermelho}"/>
-                        <Run Text="Vincule os veículos a cada cliente no menu"/> <Run Text="Veículos" FontWeight="SemiBold"/>
-                    </TextBlock>
-                    <TextBlock FontSize="14" Foreground="{StaticResource BrushGrafite}">
-                        <Run Text="3." FontWeight="Bold" Foreground="{StaticResource BrushVermelho}"/>
-                        <Run Text="Abra e acompanhe os atendimentos no menu"/> <Run Text="Ordens de Serviço" FontWeight="SemiBold"/>
-                    </TextBlock>
+                    <!-- COMEÇA ESCONDIDA: SÓ APARECE SE HOUVER ORDEM ATRASADA
+             "IsHitTestVisible=False": É SÓ PARA LER, E A RODA DO MOUSE CONTINUA ROLANDO A PÁGINA -->
+                    <DataGrid x:Name="GridAtrasadas" Style="{StaticResource Tabela}" RowHeight="36"
+                  Visibility="Collapsed" IsHitTestVisible="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Nº"       Binding="{Binding Id}"          Width="60"/>
+                            <DataGridTextColumn Header="CLIENTE"  Binding="{Binding ClienteNome}" Width="*"/>
+                            <DataGridTextColumn Header="VEÍCULO"  Binding="{Binding Veiculo}"     Width="*"/>
+                            <DataGridTextColumn Header="STATUS"   Binding="{Binding Status}"      Width="180"/>
+                            <DataGridTextColumn Header="PREVISÃO" Binding="{Binding Previsao_Conclusao, StringFormat=dd/MM/yyyy}" Width="110"/>
+                            <!-- "Mode=OneWay": "DiasAtraso" É SÓ CALCULADO, NÃO TEM "set" -->
+                            <DataGridTextColumn Header="ATRASO"   Binding="{Binding DiasAtraso, Mode=OneWay, StringFormat={}{0} dia(s)}" Width="100"
+                                    Foreground="{StaticResource BrushVermelho}" FontWeight="SemiBold"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
                 </StackPanel>
             </Border>
 

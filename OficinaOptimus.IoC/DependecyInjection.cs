@@ -2,16 +2,24 @@
 using Microsoft.Extensions.DependencyInjection;
 using OficinaOptimus.Application.Interfaces.Services.Autenticacao;
 using OficinaOptimus.Application.Interfaces.Services.Clientes;
+using OficinaOptimus.Application.Interfaces.Services.OrdemServicos;
+using OficinaOptimus.Application.Interfaces.Services.Servicos;
 using OficinaOptimus.Application.Interfaces.Services.Veiculos;
 using OficinaOptimus.Application.Services.Autenticacao;
 using OficinaOptimus.Application.Services.Clientes;
+using OficinaOptimus.Application.Services.OrdemServicos;
+using OficinaOptimus.Application.Services.Servicos;
 using OficinaOptimus.Application.Services.Veiculos;
 using OficinaOptimus.Domain.Interfaces.Repositories.Clientes;
+using OficinaOptimus.Domain.Interfaces.Repositories.OrdemServicos;
+using OficinaOptimus.Domain.Interfaces.Repositories.Servicos;
 using OficinaOptimus.Domain.Interfaces.Repositories.Usuarios;
 using OficinaOptimus.Domain.Interfaces.Repositories.Veiculos;
 using OficinaOptimus.Infrastructure.Connection;
 using OficinaOptimus.Infrastructure.Interfaces;
 using OficinaOptimus.Infrastructure.Repositories.Clientes;
+using OficinaOptimus.Infrastructure.Repositories.OrdemServicos;
+using OficinaOptimus.Infrastructure.Repositories.Servicos;
 using OficinaOptimus.Infrastructure.Repositories.Usuarios;
 using OficinaOptimus.Infrastructure.Repositories.Veiculos;
 
@@ -26,11 +34,15 @@ namespace OficinaOptimus.IoC
             // SERVICES
             services.AddTransient<IAutenticacaoService, AutenticacaoService>();
             services.AddTransient<IClienteService, ClienteService>();
+            services.AddTransient<IOrdemServicoService, OrdemServicoService>();
+            services.AddTransient<IServicoService, ServicoService>();
             services.AddTransient<IVeiculoService, VeiculoService>();
 
             // INFRASTRUCTURE
             services.AddTransient<IDatabaseConnection, DatabaseConnection>();
             services.AddTransient<IClienteRepository, ClienteRepository>();
+            services.AddTransient<IOrdemServicoRepository, OrdemServicoRepository>();
+            services.AddTransient<IServicoRepository, ServicoRepository>();
             services.AddTransient<IUsuarioRepository, UsuarioRepository>();
             services.AddTransient<IVeiculoRepository, VeiculoRepository>();
 

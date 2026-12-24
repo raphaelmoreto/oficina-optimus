@@ -257,7 +257,8 @@ INSERT INTO Status_Ordem_Servicos (nome)
 CREATE TABLE Servicos (
 	id INT PRIMARY KEY IDENTITY(1,1),
 	nome VARCHAR(100) UNIQUE NOT NULL,
-	preco DECIMAL(18,2) NOT NULL
+	preco DECIMAL(18,2) NOT NULL,
+	ativo BIT DEFAULT 1 NOT NULL
 );
 
 INSERT INTO Servicos (nome, preco)

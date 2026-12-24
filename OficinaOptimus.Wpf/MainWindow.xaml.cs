@@ -36,30 +36,13 @@ namespace OficinaOptimus.Wpf
         // "GetRequiredService<T>()" PEDE AO DI UMA PÁGINA NOVA (ELAS ESTÃO REGISTRADAS COMO TRANSIENT NO "App.xaml.cs")
         private void MenuInicio_Checked(object sender, RoutedEventArgs e) => Navegar(serviceProvider.GetRequiredService<HomeView>(), "Início");
 
-        // ToDo: TROCAR "CriarPaginaEmConstrucao" PELA PÁGINA DE VERDADE QUANDO ELA FOR CRIADA
         private void MenuClientes_Checked(object sender, RoutedEventArgs e) => Navegar(serviceProvider.GetRequiredService<ClientesView>(), "Clientes");
 
         private void MenuVeiculos_Checked(object sender, RoutedEventArgs e) => Navegar(serviceProvider.GetRequiredService<VeiculosView>(), "Veículos");
 
-        private void MenuServicos_Checked(object sender, RoutedEventArgs e) => Navegar(CriarPaginaEmConstrucao("Serviços"), "Serviços");
+        private void MenuServicos_Checked(object sender, RoutedEventArgs e) => Navegar(serviceProvider.GetRequiredService<ServicosView>(), "Serviços");
 
-        private void MenuOrdens_Checked(object sender, RoutedEventArgs e) => Navegar(CriarPaginaEmConstrucao("Ordens de Serviço"), "Ordens de Serviço");
-
-        // PÁGINA PROVISÓRIA PARA OS ITENS DO MENU QUE AINDA NÃO TÊM TELA
-        private static UserControl CriarPaginaEmConstrucao(string nomePagina)
-        {
-            return new UserControl
-            {
-                Content = new TextBlock
-                {
-                    Text = $"A TELA DE {nomePagina.ToUpper()} AINDA ESTÁ EM CONSTRUÇÃO",
-                    FontSize = 16,
-                    Opacity = 0.6,
-                    HorizontalAlignment = HorizontalAlignment.Center,
-                    VerticalAlignment = VerticalAlignment.Center
-                }
-            };
-        }
+        private void MenuOrdens_Checked(object sender, RoutedEventArgs e) => Navegar(serviceProvider.GetRequiredService<OrdemServicosView>(), "Ordens de Serviço");
 
         // ===== SAIR =====
 
