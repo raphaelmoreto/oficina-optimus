@@ -21,6 +21,24 @@ namespace OficinaOptimus.Domain.Entities.Veiculos
 
         public bool Ativo { get; private set; } = true;
 
+        /*---------------------------------------------------------------------------------------------------------------------------------------*/
+
+        // NÃO SÃO COLUNAS DA TABELA "Veiculos": VÊM DO "JOIN" E SÓ SERVEM PARA MOSTRAR NA TELA
+        // [Write(false)]: O DAPPER.CONTRIB IGNORA NO INSERT E NO UPDATE
+        [Write(false)]
+        public string ClienteNome { get; private set; } = string.Empty;
+
+        [Write(false)]
+        public string Cor { get; private set; } = string.Empty;
+
+        [Write(false)]
+        public string Marca { get; private set; } = string.Empty;
+
+        [Write(false)]
+        public string Modelo { get; private set; } = string.Empty;
+
+        /*---------------------------------------------------------------------------------------------------------------------------------------*/
+
         private VeiculoEntity() { }
 
         public VeiculoEntity(string chassi, int anoFabricacao, string placa, int fkCliente, int fkCor, int fkModelo)
@@ -80,6 +98,7 @@ namespace OficinaOptimus.Domain.Entities.Veiculos
             AddNotifications(new Contract()
                 .Requires()
                 .IsNotNullOrWhiteSpace(Chassi, "Chassi", "CHASSI NÃO PODE SER NULO/VÁZIO")
+                .IsGreaterThan(Ano_Fabricacao, 1900, "Ano de Fabricação", "ANO DE FABRICAÇÃO INVÁLIDO")
                 .IsTrue(Ano_Fabricacao <= DateTime.Now.Year + 1, "Ano de Fabricação", "ANO DE FABRICAÇÃO NÃO PODE ESTAR NO FUTURO")
                 .IsNotNullOrWhiteSpace(Placa, "Placa", "PLACA NÃO PODE SER NULO/VÁZIO")
                 .IsGreaterThan(Fk_Cliente, 0, "Cliente", "CLIENTE NÃO DECLARADO")

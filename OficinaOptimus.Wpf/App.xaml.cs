@@ -41,6 +41,7 @@ namespace OficinaOptimus.Wpf
                     // PÁGINAS (APARECEM DENTRO DA "MainWindow", NA ÁREA DE CONTEÚDO)
                     dependencias.AddTransient<HomeView>();
                     dependencias.AddTransient<ClientesView>();
+                    dependencias.AddTransient<VeiculosView>();
                 })
                 .Build();
         }

@@ -340,6 +340,63 @@
         </Setter>
     </Style>
 
+    <!-- LISTA SUSPENSA (MESMA APARÊNCIA DO CAMPO DE TEXTO) -->
+    <Style x:Key="CampoSelecao" TargetType="ComboBox">
+        <Setter Property="Height" Value="40"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Foreground" Value="{StaticResource BrushGrafite}"/>
+        <Setter Property="MaxDropDownHeight" Value="240"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBox">
+                    <Grid>
+                        <!-- O CAMPO INTEIRO É UM BOTÃO QUE ABRE E FECHA A LISTA -->
+                        <ToggleButton Focusable="False" ClickMode="Press"
+                                  IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                            <ToggleButton.Template>
+                                <ControlTemplate TargetType="ToggleButton">
+                                    <Border Background="Transparent"/>
+                                </ControlTemplate>
+                            </ToggleButton.Template>
+                        </ToggleButton>
+
+                        <!-- "IsHitTestVisible=False": O CLIQUE ATRAVESSA O DESENHO E CHEGA NO BOTÃO -->
+                        <Border x:Name="borda" Background="White" CornerRadius="6" IsHitTestVisible="False"
+                            BorderBrush="{StaticResource BrushCinza}" BorderThickness="1">
+                            <Grid Margin="22,0,12,0">
+                                <!-- ITEM ESCOLHIDO -->
+                                <ContentPresenter Content="{TemplateBinding SelectionBoxItem}"
+                                              ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"
+                                              Margin="0,0,20,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="&#xE70D;" FontFamily="Segoe MDL2 Assets" FontSize="10"
+                                       HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- "PART_Popup" É A LISTA QUE ABRE EMBAIXO DO CAMPO -->
+                        <Popup x:Name="PART_Popup" Placement="Bottom" StaysOpen="False" AllowsTransparency="True"
+                           IsOpen="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                            <Border Background="White" CornerRadius="6" Margin="0,4,0,0" Padding="4"
+                                BorderBrush="{StaticResource BrushCinza}" BorderThickness="1"
+                                MinWidth="{TemplateBinding ActualWidth}"
+                                MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                                <ScrollViewer>
+                                    <ItemsPresenter/>
+                                </ScrollViewer>
+                            </Border>
+                        </Popup>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                            <Setter TargetName="borda" Property="BorderBrush" Value="{StaticResource BrushAzul}"/>
+                            <Setter TargetName="borda" Property="BorderThickness" Value="2"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <!-- BOTÕES DA PAGINAÇÃO: < 1 2 3 ... > -->
     <Style x:Key="BotaoPagina" TargetType="Button">
         <Setter Property="MinWidth" Value="32"/>

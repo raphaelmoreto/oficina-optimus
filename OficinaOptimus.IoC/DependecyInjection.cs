@@ -2,14 +2,18 @@
 using Microsoft.Extensions.DependencyInjection;
 using OficinaOptimus.Application.Interfaces.Services.Autenticacao;
 using OficinaOptimus.Application.Interfaces.Services.Clientes;
+using OficinaOptimus.Application.Interfaces.Services.Veiculos;
 using OficinaOptimus.Application.Services.Autenticacao;
 using OficinaOptimus.Application.Services.Clientes;
+using OficinaOptimus.Application.Services.Veiculos;
 using OficinaOptimus.Domain.Interfaces.Repositories.Clientes;
 using OficinaOptimus.Domain.Interfaces.Repositories.Usuarios;
+using OficinaOptimus.Domain.Interfaces.Repositories.Veiculos;
 using OficinaOptimus.Infrastructure.Connection;
 using OficinaOptimus.Infrastructure.Interfaces;
 using OficinaOptimus.Infrastructure.Repositories.Clientes;
 using OficinaOptimus.Infrastructure.Repositories.Usuarios;
+using OficinaOptimus.Infrastructure.Repositories.Veiculos;
 
 namespace OficinaOptimus.IoC
 {
@@ -22,11 +26,13 @@ namespace OficinaOptimus.IoC
             // SERVICES
             services.AddTransient<IAutenticacaoService, AutenticacaoService>();
             services.AddTransient<IClienteService, ClienteService>();
+            services.AddTransient<IVeiculoService, VeiculoService>();
 
             // INFRASTRUCTURE
             services.AddTransient<IDatabaseConnection, DatabaseConnection>();
             services.AddTransient<IClienteRepository, ClienteRepository>();
             services.AddTransient<IUsuarioRepository, UsuarioRepository>();
+            services.AddTransient<IVeiculoRepository, VeiculoRepository>();
 
             return services;
         }

@@ -39,7 +39,7 @@ namespace OficinaOptimus.Wpf
         // ToDo: TROCAR "CriarPaginaEmConstrucao" PELA PÁGINA DE VERDADE QUANDO ELA FOR CRIADA
         private void MenuClientes_Checked(object sender, RoutedEventArgs e) => Navegar(serviceProvider.GetRequiredService<ClientesView>(), "Clientes");
 
-        private void MenuVeiculos_Checked(object sender, RoutedEventArgs e) => Navegar(CriarPaginaEmConstrucao("Veículos"), "Veículos");
+        private void MenuVeiculos_Checked(object sender, RoutedEventArgs e) => Navegar(serviceProvider.GetRequiredService<VeiculosView>(), "Veículos");
 
         private void MenuServicos_Checked(object sender, RoutedEventArgs e) => Navegar(CriarPaginaEmConstrucao("Serviços"), "Serviços");
 
