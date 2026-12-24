@@ -176,7 +176,7 @@ No Visual Studio, defina o `OficinaOptimus.Wpf` como projeto de inicialização 
 * Consultas SQL com parâmetros (proteção contra SQL Injection)
 * Transação ao gravar a ordem de serviço e seus itens
 * Senhas com hash
-* Código desacoplado (tentei KK)
+* Código desacoplado
 
 ---
 
